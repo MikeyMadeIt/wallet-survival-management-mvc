@@ -75,6 +75,14 @@ public sealed class SavingsService(
             {
                 var goal = await goals.GetByIdAsync(savingsGoalId, cancellationToken);
                 if (goal is null) return await RollbackFailure(dbTransaction, "Savings goal was not found.");
+                var contributed = await contributions.GetTotalForGoalAsync(savingsGoalId, cancellationToken);
+                var remaining = Math.Max(0m, (decimal)goal.TargetAmountInCents - contributed);
+                if (remaining <= 0m)
+                    return await RollbackFailure(dbTransaction, "Savings goal is complete.",
+                        "This savings goal is complete and cannot receive additional contributions.");
+                if (amountInCents > remaining)
+                    return await RollbackFailure(dbTransaction, "Contribution exceeds the remaining goal amount.",
+                        "Contribution cannot exceed the amount remaining to reach this goal.");
                 var wallet = await wallets.GetByIdForUpdateAsync(walletId, cancellationToken);
                 if (wallet is null) return await RollbackFailure(dbTransaction, "Wallet was not found.");
                 if (wallet.BalanceInCents < amountInCents)

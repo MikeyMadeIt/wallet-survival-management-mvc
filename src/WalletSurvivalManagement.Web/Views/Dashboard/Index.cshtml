@@ -130,7 +130,7 @@
         <section class="panel" id="budgets" aria-labelledby="budgets-heading">
             <header class="panel-header">
                 <div class="panel-title-wrap"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#chart-no-axes-column-increasing")"></use></svg></span><div><h2 id="budgets-heading">Active budgets</h2><p>Spending within current budget periods</p></div></div>
-                <a class="panel-action" href="#budgets" aria-label="Go to budget overview">Budgets <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                <a class="panel-action" asp-controller="Budget" asp-action="Index" aria-label="Manage budgets">Budgets <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
             </header>
             <div class="panel-rule"></div>
             @if (Model.ActiveBudgets.Count == 0)
@@ -139,7 +139,7 @@
                     <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#chart-no-axes-column-increasing")"></use></svg></span>
                     <h3>No active budgets</h3>
                     <p>Budgets active today will show their recorded expense totals and remaining limits here.</p>
-                    <a class="empty-link" asp-controller="Dashboard" asp-action="Index" asp-fragment="budgets">Budget overview <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                    <a class="empty-link" asp-controller="Budget" asp-action="Create">Create a budget <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
                 </div>
             }
             else
@@ -149,7 +149,7 @@
                     {
                         var isOverBudget = budget.OverBudgetInCents > 0;
                         <div class="budget-item">
-                            <div class="budget-top"><div><div class="budget-name">@budget.Budget.Name</div><div class="budget-category">@budget.Budget.Category</div></div><span class="budget-percent">@budget.UsagePercentage.ToString("0.#", CultureInfo.InvariantCulture)%</span></div>
+                            <div class="budget-top"><div><a class="budget-name" asp-controller="Budget" asp-action="Details" asp-route-id="@budget.Budget.BudgetId">@budget.Budget.Name</a><div class="budget-category">@budget.Budget.Category</div></div><span class="budget-percent">@budget.UsagePercentage.ToString("0.#", CultureInfo.InvariantCulture)%</span></div>
                             <div class="progress-track @(isOverBudget ? "is-over" : "")" role="progressbar" aria-label="@budget.Budget.Name budget usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@budget.UsagePercentage.ToString("0.#", CultureInfo.InvariantCulture)"><span style="width: @budget.ProgressWidth.ToString(CultureInfo.InvariantCulture)%"></span></div>
                             <div class="budget-foot"><span>@Money.Format(budget.SpentInCents) spent of @Money.Format(budget.Budget.AmountLimitInCents)</span><strong class="@(isOverBudget ? "over-budget" : "")">@(isOverBudget ? $"{Money.Format(budget.OverBudgetInCents)} over" : $"{Money.Format(budget.RemainingInCents)} left")</strong></div>
                         </div>
@@ -161,7 +161,7 @@
         <section class="panel" id="savings" aria-labelledby="savings-heading">
             <header class="panel-header">
                 <div class="panel-title-wrap"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#piggy-bank")"></use></svg></span><div><h2 id="savings-heading">Savings goals</h2><p>Progress from recorded contributions</p></div></div>
-                <a class="panel-action" href="#savings" aria-label="Go to savings overview">Savings <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                <a class="panel-action" asp-controller="Savings" asp-action="Index" aria-label="Manage savings goals">Savings <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
             </header>
             <div class="panel-rule"></div>
             @if (Model.SavingsGoals.Count == 0)
@@ -170,7 +170,7 @@
                     <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#target")"></use></svg></span>
                     <h3>No savings goals yet</h3>
                     <p>Create a goal to see progress from contributions made out of your wallets.</p>
-                    <a class="empty-link" asp-controller="Dashboard" asp-action="Index" asp-fragment="savings">Savings overview <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                    <a class="empty-link" asp-controller="Savings" asp-action="Create">Create a savings goal <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
                 </div>
             }
             else
@@ -179,7 +179,7 @@
                     @foreach (var goal in Model.SavingsGoals)
                     {
                         <div class="savings-item">
-                            <div class="savings-top"><div><div class="savings-name">@goal.SavingsGoal.Name</div><div class="savings-target-date">@(goal.SavingsGoal.TargetDate?.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) ?? "No target date")</div></div><span class="savings-percent">@goal.ProgressPercentage.ToString("0.#", CultureInfo.InvariantCulture)%</span></div>
+                            <div class="savings-top"><div><a class="savings-name" asp-controller="Savings" asp-action="Details" asp-route-id="@goal.SavingsGoal.SavingsGoalId">@goal.SavingsGoal.Name</a><div class="savings-target-date">@(goal.SavingsGoal.TargetDate?.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) ?? "No target date")</div></div><span class="savings-percent">@goal.ProgressPercentage.ToString("0.#", CultureInfo.InvariantCulture)%</span></div>
                             <div class="progress-track" role="progressbar" aria-label="@goal.SavingsGoal.Name savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@goal.ProgressPercentage.ToString("0.#", CultureInfo.InvariantCulture)"><span style="width: @goal.ProgressWidth.ToString(CultureInfo.InvariantCulture)%"></span></div>
                             <div class="savings-foot"><span class="savings-value">@Money.Format(goal.ContributedInCents) saved</span><span class="savings-value">@Money.Format(goal.SavingsGoal.TargetAmountInCents) target</span></div>
                         </div>

@@ -1,0 +1,15 @@
+@model SavingsIndexViewModel
+<section class="page-heading"><div class="page-heading-copy"><p class="eyebrow">SAVE TOWARD SOMETHING</p><h1>Your savings goals</h1><p>Track progress from contributions made using your wallets.</p></div><a class="button-primary" asp-action="Create"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#plus")"></use></svg> Create goal</a></section>
+@if (Model.Goals.Count == 0)
+{
+    <section class="panel"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#piggy-bank")"></use></svg></span><h3>No savings goals yet</h3><p>Create a goal to track saved amounts and progress over time.</p><a class="button-primary" asp-action="Create">Create your first goal</a></div></section>
+}
+else
+{
+    <section class="wallet-card-grid" aria-label="Savings goals">
+    @foreach (var goal in Model.Goals)
+    {
+        <article class="panel wallet-card"><div class="budget-top"><div><h2>@goal.Name</h2><div class="budget-category">@(goal.TargetDate?.ToString("MMM d, yyyy", CultureInfo.CurrentCulture) ?? "No target date")</div></div><span class="savings-percent">@goal.ProgressPercentage.ToString("0.#", CultureInfo.InvariantCulture)%</span></div><div class="progress-track" role="progressbar" aria-label="@goal.Name progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@goal.ProgressPercentage.ToString("0.#", CultureInfo.InvariantCulture)"><span style="width:@goal.ProgressWidth.ToString(CultureInfo.InvariantCulture)%"></span></div><div class="budget-foot"><span>@Money.Format(goal.ContributedInCents) of @Money.Format(goal.TargetInCents)</span><strong>@(goal.IsComplete ? "Complete" : $"{Money.Format(goal.RemainingInCents)} to go")</strong></div><div class="wallet-card-actions"><a class="button-secondary" asp-action="Details" asp-route-id="@goal.SavingsGoalId">View details</a>@if (!goal.IsComplete) { <a class="button-text" asp-action="Contribution" asp-route-id="@goal.SavingsGoalId">Add contribution</a> }</div></article>
+    }
+    </section>
+}

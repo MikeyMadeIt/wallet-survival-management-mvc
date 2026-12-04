@@ -1,0 +1,19 @@
+@model BudgetIndexViewModel
+<section class="page-heading"><div class="page-heading-copy"><p class="eyebrow">PLAN</p><h1>Your budgets</h1><p>Track category spending against limits for a chosen date range.</p></div><a class="button-primary" asp-action="Create"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#plus")"></use></svg> Create budget</a></section>
+@if (Model.Budgets.Count == 0)
+{
+    <section class="panel"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#chart-no-axes-column-increasing")"></use></svg></span><h3>No budgets yet</h3><p>Create a budget to compare expenses in a category with a spending limit.</p><a class="button-primary" asp-action="Create">Create your first budget</a></div></section>
+}
+else
+{
+    <section class="wallet-card-grid" aria-label="Budget list">
+    @foreach (var budget in Model.Budgets)
+    {
+        <article class="panel wallet-card"><div class="budget-top"><div><h2>@budget.Name</h2><div class="budget-category">@budget.Category · @budget.StartDate.ToString("MMM d, yyyy", CultureInfo.CurrentCulture) – @budget.EndDate.ToString("MMM d, yyyy", CultureInfo.CurrentCulture)</div></div><span class="budget-percent">@budget.UsagePercentage.ToString("0.#", CultureInfo.InvariantCulture)%</span></div>
+            <div class="progress-track @(budget.IsOverBudget ? "is-over" : "")" role="progressbar" aria-label="@budget.Name usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@budget.UsagePercentage.ToString("0.#", CultureInfo.InvariantCulture)"><span style="width:@budget.ProgressWidth.ToString(CultureInfo.InvariantCulture)%"></span></div>
+            <div class="budget-foot"><span>@Money.Format(budget.SpentInCents) spent of @Money.Format(budget.LimitInCents)</span><strong class="@(budget.IsOverBudget ? "over-budget" : "")">@(budget.IsOverBudget ? $"{Money.Format(budget.OverBudgetInCents)} over" : $"{Money.Format(budget.RemainingInCents)} remaining")</strong></div>
+            <div class="wallet-card-actions"><a class="button-secondary" asp-action="Details" asp-route-id="@budget.BudgetId">View details</a><a class="button-text" asp-action="Edit" asp-route-id="@budget.BudgetId">Edit</a></div>
+        </article>
+    }
+    </section>
+}
