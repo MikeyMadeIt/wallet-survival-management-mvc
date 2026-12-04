@@ -1,7 +1,7 @@
 .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 26px; }
 .page-heading-copy { min-width: 0; }
 .eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: 1.45px; text-transform: uppercase; }
-.page-heading h1 { margin: 0; color: var(--ink); font-family: Manrope, sans-serif; font-size: clamp(22px, 3.2vw, 33px); font-weight: 800; letter-spacing: -.8px; line-height: 1.2; overflow-wrap: anywhere; }
+.page-heading h1 { margin: 0; color: var(--ink); font-family: inherit; font-size: clamp(22px, 3.2vw, 33px); font-weight: 800; letter-spacing: -.8px; line-height: 1.2; overflow-wrap: anywhere; }
 .page-heading p { max-width: 60ch; margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
 .period-form { display: flex; align-items: flex-end; gap: 9px; flex-wrap: wrap; padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); box-shadow: var(--shadow-card); }
 .period-field { display: grid; min-width: 0; gap: 4px; }
@@ -23,7 +23,7 @@
 .summary-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 9px; background: var(--blue-soft); color: var(--blue); }
 .summary-icon .icon { width: 17px; height: 17px; }
 .balance-card .summary-icon { background: #ffffff1c; color: #d9e6ff; }
-.summary-value { position: relative; z-index: 1; display: block; overflow-wrap: anywhere; margin-top: 18px; color: var(--ink); font-family: Manrope, sans-serif; font-size: clamp(20px, 2.1vw, 26px); font-weight: 800; letter-spacing: -.7px; line-height: 1.15; }
+.summary-value { position: relative; z-index: 1; display: block; overflow-wrap: anywhere; margin-top: 18px; color: var(--ink); font-family: inherit; font-size: clamp(20px, 2.1vw, 26px); font-weight: 800; letter-spacing: -.7px; line-height: 1.15; }
 .balance-card .summary-value { color: white; }
 .summary-note { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 5px; margin-top: 8px; color: var(--muted); font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 .balance-card .summary-note { color: #bfd0e4; }
@@ -37,7 +37,7 @@
 .panel-title-wrap { display: flex; min-width: 0; align-items: center; gap: 10px; }
 .panel-icon { display: grid; width: 31px; height: 31px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: var(--blue-soft); color: var(--blue); }
 .panel-icon .icon { width: 16px; height: 16px; }
-.panel-header h2 { min-width: 0; margin: 0; color: var(--ink-secondary); font-family: Manrope, sans-serif; font-size: 13px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.panel-header h2 { min-width: 0; margin: 0; color: var(--ink-secondary); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
 .panel-header p { margin: 3px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
 .panel-action { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; color: var(--blue); font-size: 10px; font-weight: 700; text-decoration: none; }
 .panel-action:hover { color: var(--blue-dark); text-decoration: underline; }
@@ -46,7 +46,7 @@
 .wallet-list, .transaction-list, .budget-list, .savings-list { padding: 0 19px; }
 .wallet-row { display: flex; align-items: center; gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
 .wallet-row:last-child, .transaction-row:last-child, .budget-item:last-child, .savings-item:last-child { border-bottom: 0; }
-.wallet-avatar { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 11px; background: var(--blue-soft); color: #3f70ce; font-family: Manrope, sans-serif; font-size: 12px; font-weight: 800; }
+.wallet-avatar { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 11px; background: var(--blue-soft); color: #3f70ce; font-family: inherit; font-size: 12px; font-weight: 800; }
 .wallet-name { overflow: hidden; color: var(--ink-secondary); font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .wallet-hint { margin-top: 3px; color: var(--muted); font-size: 9px; }
 .wallet-balance { min-width: 0; margin-left: auto; color: var(--ink-secondary); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
@@ -76,7 +76,7 @@
 .empty-state { display: grid; min-width: 0; justify-items: center; align-content: center; gap: 8px; padding: clamp(22px, 4vw, 30px) 18px; color: var(--muted); text-align: center; }
 .empty-icon { display: grid; width: 40px; height: 40px; margin: 0 0 2px; place-items: center; border-radius: 12px; background: var(--surface-subtle); color: #6a87b7; }
 .empty-icon .icon { width: 19px; height: 19px; }
-.empty-state h2, .empty-state h3 { max-width: 100%; margin: 0; color: var(--ink-secondary); font-family: Manrope, sans-serif; font-size: 15px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.empty-state h2, .empty-state h3 { max-width: 100%; margin: 0; color: var(--ink-secondary); font-family: inherit; font-size: 15px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
 .empty-state p { max-width: 42ch; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
 .empty-link { display: inline-flex; max-width: 100%; align-items: center; justify-content: center; gap: 5px; color: var(--blue); font-size: 11px; font-weight: 700; line-height: 1.4; text-decoration: none; overflow-wrap: anywhere; }
 .empty-link:hover { text-decoration: underline; }
@@ -86,8 +86,8 @@
 .survival-content { position: relative; z-index: 1; padding: 17px 19px 18px; }
 .survival-label { display: flex; align-items: center; gap: 7px; color: #5371a0; font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
 .survival-label .icon { width: 15px; height: 15px; }
-.survival-value { margin-top: 12px; color: var(--ink); font-family: Manrope, sans-serif; font-size: 31px; font-weight: 800; letter-spacing: -1.1px; }
-.survival-value span { color: #667e9f; font-family: "DM Sans", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.survival-value { margin-top: 12px; color: var(--ink); font-family: inherit; font-size: 31px; font-weight: 800; letter-spacing: -1.1px; }
+.survival-value span { color: #667e9f; font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0; }
 .survival-copy { max-width: 450px; margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
 .survival-period { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; color: #5f7697; font-size: 9px; font-weight: 600; }
 .survival-period .icon { width: 13px; height: 13px; }
@@ -132,9 +132,9 @@
 .wallet-card { padding: 19px; }
 .wallet-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .wallet-created { color: var(--muted); font-size: 10px; }
-.wallet-card h2 { overflow-wrap: anywhere; margin: 17px 0 4px; color: var(--ink-secondary); font-family: Manrope, sans-serif; font-size: 16px; font-weight: 800; }
+.wallet-card h2 { overflow-wrap: anywhere; margin: 17px 0 4px; color: var(--ink-secondary); font-family: inherit; font-size: 16px; font-weight: 800; }
 .wallet-card .wallet-hint { color: var(--muted); font-size: 10px; }
-.wallet-card-balance { display: block; margin-top: 6px; color: #193754; font-family: Manrope, sans-serif; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wallet-card-balance { display: block; margin-top: 6px; color: #193754; font-family: inherit; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .wallet-card-actions, .wallet-heading-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .wallet-card-actions { margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
 .button-secondary, .button-danger-outline { display: inline-flex; min-height: 35px; align-items: center; justify-content: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink-secondary); font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer; }
@@ -161,7 +161,7 @@
 .contribution-row > div { min-width: 0; }
 .contribution-row > div > strong { color: var(--ink-secondary); font-size: 12px; }
 .contribution-row .transaction-meta { margin-top: 4px; overflow-wrap: anywhere; }
-.budget-top h2 { margin: 0; color: var(--ink-secondary); font-family: Manrope, sans-serif; font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
+.budget-top h2 { margin: 0; color: var(--ink-secondary); font-family: inherit; font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
 .budget-name, .savings-name { color: inherit; text-decoration: none; }
 .budget-name:hover, .savings-name:hover { color: var(--blue); text-decoration: underline; }
 .wallet-card .budget-top { min-height: 42px; }
@@ -169,7 +169,7 @@
 .wallet-card .progress-track { margin: 14px 0 10px; }
 .wallet-card .budget-foot { gap: 8px; }
 .finance-detail .form-actions { padding-top: 2px; }
-.wallet-empty-panel h2 { margin: 0; color: var(--ink-secondary); font-family: Manrope, sans-serif; font-size: 16px; }
+.wallet-empty-panel h2 { margin: 0; color: var(--ink-secondary); font-family: inherit; font-size: 16px; }
 .wallet-form-panel { max-width: 680px; padding: 24px; }
 .wallet-form { display: grid; gap: 18px; }
 .form-field { display: grid; gap: 7px; }
@@ -194,13 +194,13 @@
 .form-note { margin: -6px 0 0; }
 .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0; }
 .wallet-detail-card { max-width: 800px; padding: 26px; }
-.wallet-detail-balance { display: block; margin-top: 7px; color: var(--ink); font-family: Manrope, sans-serif; font-size: clamp(32px, 5vw, 46px); font-weight: 800; letter-spacing: -1px; overflow-wrap: anywhere; }
+.wallet-detail-balance { display: block; margin-top: 7px; color: var(--ink); font-family: inherit; font-size: clamp(32px, 5vw, 46px); font-weight: 800; letter-spacing: -1px; overflow-wrap: anywhere; }
 .wallet-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 26px 0; padding: 19px 0; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
 .wallet-facts dt { color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
 .wallet-facts dd { margin: 6px 0 0; color: var(--ink-secondary); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
 .wallet-detail-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 10px; }
 .wallet-delete-panel { max-width: 620px; }
-.wallet-delete-panel h2 { margin: 13px 0 7px; color: var(--ink-secondary); font-family: Manrope, sans-serif; font-size: 18px; }
+.wallet-delete-panel h2 { margin: 13px 0 7px; color: var(--ink-secondary); font-family: inherit; font-size: 18px; }
 .wallet-delete-panel > p { margin: 0 0 19px; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .delete-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 9px; background: var(--red-soft); color: var(--red); }
 @media (max-width: 1000px) { .wallet-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -250,7 +250,7 @@
 .transaction-detail-panel { max-width: 820px; padding: 25px; }
 .transaction-detail-amount { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 21px; border-bottom: 1px solid var(--line-soft); }
 .transaction-detail-amount > span { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; }
-.transaction-detail-amount strong { color: var(--ink-secondary); font-family: Manrope, sans-serif; font-size: clamp(24px, 4vw, 36px); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-align: right; }
+.transaction-detail-amount strong { color: var(--ink-secondary); font-family: inherit; font-size: clamp(24px, 4vw, 36px); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; text-align: right; }
 .transaction-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19px; margin: 22px 0; }
 .transaction-facts dt { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
 .transaction-facts dd { margin: 6px 0 0; color: var(--ink-secondary); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
@@ -259,7 +259,7 @@
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
 .report-panel { min-width: 0; padding: 20px; }
-.report-panel h2 { margin: 0; color: var(--ink-secondary); font-family: Manrope, sans-serif; font-size: 15px; font-weight: 800; }
+.report-panel h2 { margin: 0; color: var(--ink-secondary); font-family: inherit; font-size: 15px; font-weight: 800; }
 .report-rows { display: grid; }
 .report-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink-secondary); font-size: 11px; }
 .report-row:last-child { border-bottom: 0; }
@@ -343,6 +343,78 @@ html[data-theme="dark"] .record-amount.is-expense,
 html[data-theme="dark"] .transaction-detail-amount.is-expense strong,
 html[data-theme="dark"] .transaction-amount.is-expense { color: var(--red); }
 
+/* Phase 8 page refinement */
+.page-heading { align-items: center; gap: 18px; margin-bottom: 24px; }
+.page-heading h1 { font-size: clamp(22px, 2.5vw, 29px); font-weight: 600; letter-spacing: -.5px; }
+.page-heading p { font-size: 12px; }
+.eyebrow { font-size: 9px; letter-spacing: 1.25px; }
+.panel, .summary-card, .wallet-card, .report-panel { border-radius: var(--radius-card); }
+.panel { box-shadow: var(--shadow-card); }
+.summary-card { min-height: 132px; padding: 19px 20px; }
+.summary-card::after { display: none; }
+.summary-card.balance-card { border-color: #28518a; background: #1a3f70; }
+.summary-card.balance-card .summary-value { margin-top: 20px; font-size: clamp(27px, 3vw, 37px); font-weight: 600; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
+.summary-card.balance-card .summary-note { margin-top: 10px; }
+.summary-value { font-size: clamp(21px, 2vw, 26px); font-weight: 600; letter-spacing: -.35px; font-variant-numeric: tabular-nums; }
+.dashboard-grid, .dashboard-column { gap: 18px; }
+.panel-header { padding: 19px 20px 15px; }
+.panel-header h2 { font-size: 13px; font-weight: 600; }
+.wallet-card { padding: 20px; }
+.wallet-card h2, .budget-top h2 { font-weight: 600; }
+.wallet-card-balance { color: var(--ink); font-weight: 600; letter-spacing: -.4px; }
+.wallet-form-panel, .financial-form-panel { border-radius: var(--radius-card); padding: 25px; }
+.form-field { gap: 8px; }
+.form-field label { font-size: 12px; font-weight: 500; }
+.form-field :is(input, select, textarea), .period-field input, .history-filter :is(input, select) { border-radius: var(--radius-control); }
+.button-primary, .button-secondary, .button-danger, .button-danger-outline { min-height: 42px; padding-inline: 15px; font-size: 12px; font-weight: 500; }
+.history-filter { gap: 13px; border-radius: var(--radius-card); padding: 17px; }
+.history-table th { padding-block: 13px; }
+.history-table td { padding-block: 14px; }
+.history-table tr:hover td { background: var(--surface-subtle); }
+.survival-panel { border-radius: var(--radius-card); background: var(--blue-soft); }
+.survival-panel::after { display: none; }
+.survival-label, .survival-period { color: var(--muted); }
+.survival-value { font-size: 30px; font-weight: 600; letter-spacing: -.4px; }
+.summary-progress, .progress-track { height: 7px; }
+.progress-track span { background: var(--blue); }
+html[data-theme="dark"] .summary-card.balance-card { border-color: #315b91; background: #182f4f; }
+html[data-theme="dark"] .wallet-card-balance { color: var(--ink); }
+@media (max-width: 680px) {
+    .page-heading { gap: 12px; margin-bottom: 19px; }
+    .page-heading > .button-primary, .page-heading > .wallet-heading-actions { width: 100%; }
+    .summary-card.balance-card { grid-column: 1 / -1; min-height: 148px; }
+    .summary-card.balance-card .summary-value { font-size: 31px; }
+    .summary-card { min-height: 118px; }
+    .wallet-form-panel, .financial-form-panel { padding: 18px; }
+    .history-table-wrap { margin-inline: -1px; }
+}
+
+/* Shared custom calendar. The original input stays in the form as an ISO date value. */
+.date-input-native { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+.date-picker-trigger { display: flex; width: 100%; min-height: 43px; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface-input); color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.date-picker-trigger:hover { border-color: color-mix(in srgb, var(--blue) 55%, var(--line)); }
+.date-picker-trigger:focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 23%, transparent); outline-offset: 1px; }
+.date-picker-trigger .icon { width: 17px; height: 17px; color: var(--muted); }
+.date-picker-popover { position: fixed; z-index: 100; width: min(312px, calc(100vw - 24px)); padding: 15px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-menu); opacity: 0; transform: translateY(5px) scale(.985); transition: opacity .14s ease, transform .14s ease; }
+.date-picker-popover.is-open { opacity: 1; transform: translateY(0) scale(1); }
+.calendar-header { display: grid; height: 40px; grid-template-columns: 40px 1fr 40px; align-items: center; margin-bottom: 11px; }
+.calendar-month { margin: 0; color: var(--ink); font-size: 13px; font-weight: 600; text-align: center; }
+.calendar-nav { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink-secondary); cursor: pointer; }
+.calendar-nav:last-child { justify-self: end; }
+.calendar-nav:hover { border-color: var(--line); background: var(--surface-subtle); }
+.calendar-nav .icon { width: 17px; height: 17px; }
+.calendar-weekdays, .calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.calendar-weekdays { margin-bottom: 4px; }
+.calendar-weekday { padding: 6px 0; color: var(--muted); font-size: 9px; font-weight: 500; text-align: center; }
+.calendar-day { display: grid; min-width: 0; aspect-ratio: 1; place-items: center; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink-secondary); font: inherit; font-size: 11px; cursor: pointer; }
+.calendar-day:hover:not(:disabled) { background: var(--surface-subtle); }
+.calendar-day.is-today { border-color: color-mix(in srgb, var(--blue) 48%, var(--line)); color: var(--blue); font-weight: 600; }
+.calendar-day.is-selected { border-color: var(--blue-action); background: var(--blue-action); color: #fff; font-weight: 600; }
+.calendar-day:disabled { color: var(--muted); opacity: .38; cursor: not-allowed; }
+.calendar-day.is-outside { color: var(--muted); opacity: .45; }
+.calendar-day:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .date-picker-popover { transition: none; } }
+
 @media (max-width: 760px) { .report-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) {
     .history-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -367,3 +439,4 @@ html[data-theme="dark"] .transaction-amount.is-expense { color: var(--red); }
     .quick-actions a { flex: 1 1 calc(50% - 8px); justify-content: center; }
     .summary-card.balance-card { grid-column: span 2; }
 }
+@media (max-width: 680px) { .summary-card.balance-card { grid-column: 1 / -1; } }

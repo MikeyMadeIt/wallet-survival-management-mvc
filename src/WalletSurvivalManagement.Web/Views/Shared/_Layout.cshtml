@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f8fa" />
+    <meta name="lucide-sprite" content="@Url.Content("~/images/lucide-icons.svg")" />
     <script>
         (() => {
             let theme;
@@ -16,6 +17,9 @@
         })();
     </script>
     <title>@ViewData["Title"] - Wallet Survival Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
 </head>
@@ -39,7 +43,6 @@
                     <svg class="icon theme-icon-sun" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#sun")"></use></svg>
                     <svg class="icon theme-icon-moon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#moon")"></use></svg>
                 </button>
-                <span class="workspace-pill"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#shield-check")"></use></svg> Private workspace</span>
             </header>
 
             <main class="page-content" id="main-content" tabindex="-1">
