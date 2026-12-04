@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#f5f6f3" />
     <meta name="lucide-sprite" content="@Url.Content("~/images/lucide-icons.svg")" />
     <script>
         (() => {
@@ -16,7 +16,9 @@
             document.documentElement.style.colorScheme = theme;
         })();
     </script>
-    <title>@ViewData["Title"] - Wallet Survival Management</title>
+    <title>@ViewData["Title"] — GastoGo</title>
+    <meta name="description" content="GastoGo — Track every peso. Survive every month." />
+    <link rel="icon" type="image/svg+xml" href="~/images/gastogo-mark.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -37,7 +39,7 @@
                         aria-expanded="false" aria-label="Open navigation">
                     <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#menu")"></use></svg>
                 </button>
-                <span class="topbar-context">Personal finance</span>
+                    <span class="topbar-context">Personal finance</span>
                 <span class="topbar-spacer"></span>
                 <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle>
                     <svg class="icon theme-icon-sun" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#sun")"></use></svg>
@@ -49,8 +51,8 @@
                 <partial name="_FlashMessages" />
                 @RenderBody()
                 <footer class="page-footer">
-                    <span>Wallet Survival Management</span>
-                    <span>Personal finances, clearly organized.</span>
+                    <span>GastoGo</span>
+                    <span>Track every peso. Survive every month.</span>
                 </footer>
             </main>
         </div>

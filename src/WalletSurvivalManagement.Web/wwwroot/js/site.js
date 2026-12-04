@@ -9,7 +9,7 @@ function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = theme === "dark" ? "#090b0f" : "#f7f8fa";
+    if (themeColor) themeColor.content = theme === "dark" ? "#101411" : "#f4f5f1";
     if (themeToggle) {
         const nextTheme = theme === "dark" ? "light" : "dark";
         themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);

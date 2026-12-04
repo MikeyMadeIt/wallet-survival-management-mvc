@@ -6,7 +6,7 @@
 
 <section class="page-heading" aria-labelledby="dashboard-heading">
     <div class="page-heading-copy">
-        <p class="eyebrow">YOUR OVERVIEW</p>
+        <p class="eyebrow">GASTOGO · YOUR OVERVIEW</p>
         <h1 id="dashboard-heading">Your money, at a glance</h1>
         <p>A clear view of your wallets, spending, budgets, and savings.</p>
     </div>
@@ -39,21 +39,38 @@
 }
 else
 {
-<section class="summary-grid dashboard-summary-grid" id="financial-overview" aria-label="Financial overview">
-    <article class="summary-card balance-card">
-        <div class="summary-top"><span class="summary-label">Total wallet balance</span><button class="balance-visibility" type="button" aria-label="Hide balance" aria-pressed="false" data-balance-toggle data-show-icon="@Url.Content("~/images/lucide-icons.svg#eye")" data-hide-icon="@Url.Content("~/images/lucide-icons.svg#eye-off")"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#eye")"></use></svg></button></div>
-        <strong class="summary-value" data-balance-value="@Money.Format(Model.TotalBalanceInCents)">@Money.Format(Model.TotalBalanceInCents)</strong>
-        <span class="summary-note"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg>@Model.WalletCount wallet@(Model.WalletCount == 1 ? "" : "s")</span>
-    </article>
+<section class="wallet-overview" id="financial-overview" aria-label="Wallet overview and historical survival estimate">
+    <div class="wallet-overview-balance">
+        <div class="wallet-overview-label"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg><span>Total available balance</span><button class="balance-visibility" type="button" aria-label="Hide balance" aria-pressed="false" data-balance-toggle data-show-icon="@Url.Content("~/images/lucide-icons.svg#eye")" data-hide-icon="@Url.Content("~/images/lucide-icons.svg#eye-off")"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#eye")"></use></svg></button></div>
+        <strong class="wallet-overview-amount" data-balance-value="@Money.Format(Model.TotalBalanceInCents)">@Money.Format(Model.TotalBalanceInCents)</strong>
+        <span class="wallet-overview-caption">Across @Model.WalletCount wallet@(Model.WalletCount == 1 ? "" : "s")</span>
+    </div>
+    <div class="wallet-overview-survival">
+        <div class="wallet-overview-label"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#clock-3")"></use></svg><span>Estimated survival</span></div>
+        @if (Model.SurvivalEstimate?.EstimatedSurvivalDays is decimal survivalDays)
+        {
+            <strong class="wallet-overview-days">@survivalDays.ToString("0.#", CultureInfo.InvariantCulture) <span>days</span></strong>
+            <span class="wallet-overview-caption">Based on historical spending · @Model.PeriodStart.ToString("MMM d", CultureInfo.InvariantCulture) – @Model.PeriodEnd.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</span>
+        }
+        else
+        {
+            <strong class="wallet-overview-days">— <span>days</span></strong>
+            <span class="wallet-overview-caption">@(Model.SurvivalMessage ?? "More expense history is needed for an estimate.")</span>
+        }
+        <span class="wallet-overview-disclaimer">Historical estimate, not a guarantee.</span>
+    </div>
+</section>
+
+<section class="summary-grid dashboard-summary-grid" aria-label="Financial summaries">
     <article class="summary-card" id="income">
         <div class="summary-top"><span class="summary-label">Income</span><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#trending-up")"></use></svg></span></div>
-        <strong class="summary-value">@Money.Format(Model.TotalIncomeInCents)</strong>
-        <span class="summary-note">Selected period · @Model.PeriodStart.ToString("MMM d", CultureInfo.InvariantCulture) – @Model.PeriodEnd.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</span>
+        <strong class="summary-value is-income">@Money.Format(Model.TotalIncomeInCents)</strong>
+        <span class="summary-note">Selected period</span>
     </article>
     <article class="summary-card" id="expenses">
         <div class="summary-top"><span class="summary-label">Expenses</span><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#trending-down")"></use></svg></span></div>
-        <strong class="summary-value">@Money.Format(Model.TotalExpensesInCents)</strong>
-        <span class="summary-note">Selected period · @Model.PeriodStart.ToString("MMM d", CultureInfo.InvariantCulture) – @Model.PeriodEnd.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</span>
+        <strong class="summary-value is-expense">@Money.Format(Model.TotalExpensesInCents)</strong>
+        <span class="summary-note">Selected period</span>
     </article>
     <article class="summary-card">
         <div class="summary-top"><span class="summary-label">Savings progress</span><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#target")"></use></svg></span></div>
@@ -70,7 +87,7 @@ else
     <span class="quick-actions-label">Quick actions</span>
     <a asp-controller="Income" asp-action="Create"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-down-left")"></use></svg>Add income</a>
     <a asp-controller="Expense" asp-action="Create"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-up-right")"></use></svg>Record expense</a>
-    <a asp-controller="Budget" asp-action="Index"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#chart-no-axes-column-increasing")"></use></svg>Manage budgets</a>
+    <a asp-controller="Wallet" asp-action="Index"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg>Manage wallets</a>
     <a asp-controller="Savings" asp-action="Create"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#piggy-bank")"></use></svg>Add savings goal</a>
 </nav>
 
@@ -201,22 +218,6 @@ else
             }
         </section>
 
-        <section class="panel survival-panel" id="reports" aria-labelledby="survival-heading">
-            <div class="survival-content">
-                <div class="survival-label"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#clock-3")"></use></svg><span id="survival-heading">Estimated wallet runway</span></div>
-                @if (Model.SurvivalEstimate is not null)
-                {
-                    <div class="survival-value">@Model.SurvivalEstimate.EstimatedSurvivalDays?.ToString("0.#", CultureInfo.InvariantCulture) <span>days</span></div>
-                    <p class="survival-copy">Based on recorded expenses during the observation period below. Past spending does not guarantee future spending.</p>
-                }
-                else
-                {
-                    <div class="survival-value">— <span>days</span></div>
-                    <p class="survival-copy">@(Model.SurvivalMessage ?? "A survival estimate appears when wallets and recorded expenses are available for this period.")</p>
-                }
-                <div class="survival-period"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#calendar-days")"></use></svg>@Model.PeriodStart.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) – @Model.PeriodEnd.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) · @((Model.PeriodEnd.Date - Model.PeriodStart.Date).Days + 1) days observed</div>
-            </div>
-        </section>
     </div>
 </div>
 }
