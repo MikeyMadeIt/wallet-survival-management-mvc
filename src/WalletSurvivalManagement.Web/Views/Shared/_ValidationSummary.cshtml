@@ -1,0 +1,14 @@
+@model ValidationSummary
+@{
+    var summaryErrors = ViewData.ModelState
+        .Where(entry => Model == ValidationSummary.All || string.IsNullOrEmpty(entry.Key))
+        .SelectMany(entry => entry.Value is null
+            ? Enumerable.Empty<Microsoft.AspNetCore.Mvc.ModelBinding.ModelError>()
+            : entry.Value.Errors.AsEnumerable())
+        .Where(error => !string.IsNullOrWhiteSpace(error.ErrorMessage))
+        .ToArray();
+}
+@if (summaryErrors.Length > 0)
+{
+    <div asp-validation-summary="@Model" class="form-validation validation-summary" role="alert"></div>
+}

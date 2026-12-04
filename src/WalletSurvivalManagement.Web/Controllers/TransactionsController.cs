@@ -61,7 +61,6 @@ public sealed class TransactionsController(
         var result = await transactions.GetHistoryAsync(filter, cancellationToken);
         if (!result.IsSuccess || result.Data is null)
         {
-            ModelState.AddModelError(string.Empty, result.Message);
             return View(new TransactionHistoryPageViewModel(filterVm, [], walletResult.Data, page, PageSize, 0)
             {
                 ErrorMessage = "Transaction history could not be loaded. Try again shortly."

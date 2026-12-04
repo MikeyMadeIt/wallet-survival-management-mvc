@@ -52,7 +52,6 @@ public sealed class FinancialReportsController(
                 savingsResult.Message, survivalResult.Message }
                 .FirstOrDefault(message => !string.IsNullOrWhiteSpace(message));
             logger.LogWarning("Financial report could not be fully composed: {Message}", error);
-            ModelState.AddModelError(string.Empty, error ?? "The report could not be generated.");
             return View(FinancialReportViewModel.Empty(start, end, error));
         }
 
