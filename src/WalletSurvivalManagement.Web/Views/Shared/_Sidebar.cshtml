@@ -2,22 +2,22 @@
     var items = new[]
     {
         (Label: "Dashboard", Icon: "layout-dashboard", Fragment: "", Group: "Overview"),
-        (Label: "Wallets", Icon: "wallet-cards", Fragment: "wallets", Group: "My Wallet"),
-        (Label: "Transactions", Icon: "receipt-text", Fragment: "transactions", Group: "My Wallet"),
-        (Label: "Income", Icon: "arrow-down-left", Fragment: "income", Group: "My Wallet"),
-        (Label: "Expenses", Icon: "arrow-up-right", Fragment: "expenses", Group: "My Wallet"),
-        (Label: "Budgets", Icon: "chart-no-axes-column-increasing", Fragment: "budgets", Group: "Financial Planning"),
-        (Label: "Savings", Icon: "piggy-bank", Fragment: "savings", Group: "Financial Planning"),
-        (Label: "Reports", Icon: "chart-pie", Fragment: "reports", Group: "Financial Planning")
+        (Label: "Wallets", Icon: "wallet-cards", Fragment: "wallets", Group: "My Money"),
+        (Label: "Transactions", Icon: "receipt-text", Fragment: "transactions", Group: "My Money"),
+        (Label: "Income", Icon: "arrow-down-left", Fragment: "income", Group: "Financial Management"),
+        (Label: "Expenses", Icon: "arrow-up-right", Fragment: "expenses", Group: "Financial Management"),
+        (Label: "Budgets", Icon: "chart-no-axes-column-increasing", Fragment: "budgets", Group: "Financial Management"),
+        (Label: "Savings", Icon: "piggy-bank", Fragment: "savings", Group: "Financial Management"),
+        (Label: "Financial Reports", Icon: "chart-pie", Fragment: "reports", Group: "Analysis")
     };
     var currentGroup = "";
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 <div class="sidebar-inner">
-    <a class="brand" asp-controller="Dashboard" asp-action="Index" aria-label="Wallet Survival Management dashboard">
+    <a class="brand" asp-controller="Dashboard" asp-action="Index" aria-label="GastoGo dashboard">
         <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg></span>
-        <span class="brand-name">Wallet<span> Survival</span></span>
+        <span class="brand-copy"><span class="brand-name">GastoGo</span><span class="brand-tagline">Track every peso. Survive every month.</span></span>
     </a>
     <nav class="navigation" aria-label="Main navigation">
         @foreach (var item in items)
@@ -27,7 +27,7 @@
                 currentGroup = item.Group;
                 <div class="navigation-group-label">@item.Group</div>
             }
-            var navController = item.Label switch { "Wallets" => "Wallet", "Income" => "Income", "Expenses" => "Expense", "Budgets" => "Budget", "Savings" => "Savings", "Transactions" => "Transactions", "Reports" => "FinancialReports", _ => "Dashboard" };
+            var navController = item.Label switch { "Wallets" => "Wallet", "Income" => "Income", "Expenses" => "Expense", "Budgets" => "Budget", "Savings" => "Savings", "Transactions" => "Transactions", "Financial Reports" => "FinancialReports", _ => "Dashboard" };
             var routeActive = currentController == navController && navController != "Dashboard";
             var serverActive = routeActive || (item.Label == "Dashboard" && currentController == "Dashboard");
             var navUrl = navController == "Dashboard"

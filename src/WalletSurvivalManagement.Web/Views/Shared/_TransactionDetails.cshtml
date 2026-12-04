@@ -17,7 +17,7 @@
     </div>
     <dl class="transaction-facts">
         <div><dt>Wallet</dt><dd>@Model.WalletName</dd></div>
-        <div><dt>Category</dt><dd>@Model.Category</dd></div>
+        <div><dt>@(isIncome ? "Source" : "Category")</dt><dd>@Model.Category</dd></div>
         <div><dt>Transaction date</dt><dd><time datetime="@Model.TransactionDate.ToString("O", CultureInfo.InvariantCulture)">@Model.TransactionDate.ToLocalTime().ToString("MMMM d, yyyy", CultureInfo.CurrentCulture)</time></dd></div>
         <div><dt>Recorded</dt><dd><time datetime="@Model.CreatedAt.ToString("O", CultureInfo.InvariantCulture)">@Model.CreatedAt.ToLocalTime().ToString("MMMM d, yyyy", CultureInfo.CurrentCulture)</time></dd></div>
         @if (!string.IsNullOrWhiteSpace(Model.Description))
