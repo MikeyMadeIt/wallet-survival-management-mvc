@@ -42,6 +42,7 @@ if (menuButton && sidebar && sidebarScrim) {
 function updateActiveNavigation() {
     const fragment = window.location.hash.slice(1);
     const path = window.location.pathname.replace(/\/$/, "").toLowerCase();
+    const isDashboardPage = path === "/" || path === "/dashboard" || path === "/dashboard/index";
     const links = document.querySelectorAll("[data-nav-link]");
     let activeLink = null;
 
@@ -49,9 +50,12 @@ function updateActiveNavigation() {
         const route = `/${link.dataset.navController}/${link.dataset.navAction}`.toLowerCase();
         const routeMatch = path === route || path === route.replace(/\/index$/, "") ||
             (route === "/dashboard/index" && (path === "" || path === "/"));
-        if ((link.dataset.navController === "Wallet" && routeMatch) ||
-            (link.dataset.navController === "Dashboard" && routeMatch &&
-             (link.dataset.fragment === fragment || (!fragment && link.dataset.fragment === "")))) {
+        const controllerPath = `/${link.dataset.navController}`.toLowerCase();
+        const routePageMatch = link.dataset.navController !== "Dashboard" &&
+            (routeMatch || path.startsWith(`${controllerPath}/`));
+        const dashboardSectionMatch = isDashboardPage && fragment && link.dataset.fragment === fragment;
+        const dashboardHomeMatch = isDashboardPage && !fragment && link.dataset.navController === "Dashboard" && link.dataset.fragment === "";
+        if (routePageMatch || dashboardSectionMatch || dashboardHomeMatch) {
             activeLink = link;
         }
     }

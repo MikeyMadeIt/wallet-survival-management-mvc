@@ -1,0 +1,87 @@
+@model TransactionHistoryViewModel
+@{
+    var isIncome = Model.RecordTypeName == "Income";
+    var icon = isIncome ? "arrow-down-left" : "arrow-up-right";
+}
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <p class="eyebrow">HISTORY</p>
+        <h1>@Model.RecordTypeName</h1>
+        <p>Review and filter your recorded @Model.RecordTypeName.ToLowerInvariant().</p>
+    </div>
+    <a class="button-primary" asp-controller="@Model.ControllerName" asp-action="Create">
+        <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#plus")"></use></svg>
+        Record @Model.RecordTypeName.ToLowerInvariant()
+    </a>
+</section>
+
+<form class="history-filter panel" asp-controller="@Model.ControllerName" asp-action="Index" method="get" aria-label="Filter @Model.RecordTypeName.ToLowerInvariant() history">
+    <div class="form-field history-category-field">
+        <label for="category">Category</label>
+        <input id="category" name="category" value="@Model.Category" maxlength="100" placeholder="Search a category" />
+    </div>
+    <div class="form-field">
+        <label for="startDate">From</label>
+        <input id="startDate" name="startDate" type="date" value="@Model.StartDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+    </div>
+    <div class="form-field">
+        <label for="endDate">To</label>
+        <input id="endDate" name="endDate" type="date" value="@Model.EndDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+    </div>
+    <button class="button-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#search")"></use></svg> Apply filters</button>
+    @if (Model.Category is not null || Model.StartDate.HasValue || Model.EndDate.HasValue)
+    {
+        <a class="button-secondary" asp-controller="@Model.ControllerName" asp-action="Index">Clear</a>
+    }
+</form>
+
+<section class="panel record-history-panel" aria-label="@Model.RecordTypeName history">
+    <div class="history-summary"><span>@Model.TotalCount record@(Model.TotalCount == 1 ? "" : "s")</span>@if (Model.PageCount > 0) { <span>Page @Model.PageNumber of @Model.PageCount</span> }</div>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-state">
+            <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content($"~/images/lucide-icons.svg#{icon}")"></use></svg></span>
+            <h2>No @Model.RecordTypeName.ToLowerInvariant() records found</h2>
+            <p>@(Model.Category is not null || Model.StartDate.HasValue || Model.EndDate.HasValue ? "Try changing or clearing your filters." : $"Recorded {Model.RecordTypeName.ToLowerInvariant()} will appear here.")</p>
+            @if (Model.Category is null && !Model.StartDate.HasValue && !Model.EndDate.HasValue)
+            {
+                <a class="button-primary" asp-controller="@Model.ControllerName" asp-action="Create">Record @Model.RecordTypeName.ToLowerInvariant()</a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="history-table-wrap">
+            <table class="history-table">
+                <thead><tr><th scope="col">Date</th><th scope="col">Category</th><th scope="col">Description</th><th scope="col">Wallet</th><th scope="col" class="amount-column">Amount</th><th scope="col"><span class="visually-hidden">Details</span></th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td><time datetime="@item.TransactionDate.ToString("O", CultureInfo.InvariantCulture)">@item.TransactionDate.ToLocalTime().ToString("MMM d, yyyy", CultureInfo.CurrentCulture)</time></td>
+                        <td><span class="record-category">@item.Category</span></td>
+                        <td>@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</td>
+                        <td>@item.WalletName</td>
+                        <td class="amount-column"><strong class="record-amount @(isIncome ? "is-income" : "is-expense")">@(isIncome ? "+" : "−")@item.DisplayAmount</strong></td>
+                        <td><a class="history-details-link" asp-controller="@Model.ControllerName" asp-action="Details" asp-route-id="@item.TransactionId">Details<span class="visually-hidden"> for @item.Category, @item.DisplayAmount</span></a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.PageCount > 1)
+        {
+            <nav class="history-pagination" aria-label="History pages">
+                @if (Model.HasPreviousPage)
+                {
+                    <a class="button-secondary" asp-controller="@Model.ControllerName" asp-action="Index" asp-route-category="@Model.Category" asp-route-startDate="@Model.StartDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-endDate="@Model.EndDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-page="@(Model.PageNumber - 1)">Previous</a>
+                }
+                <span>Page @Model.PageNumber of @Model.PageCount</span>
+                @if (Model.HasNextPage)
+                {
+                    <a class="button-secondary" asp-controller="@Model.ControllerName" asp-action="Index" asp-route-category="@Model.Category" asp-route-startDate="@Model.StartDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-endDate="@Model.EndDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" asp-route-page="@(Model.PageNumber + 1)">Next</a>
+                }
+            </nav>
+        }
+    }
+</section>

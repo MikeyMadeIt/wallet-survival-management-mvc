@@ -1,0 +1,29 @@
+@model TransactionDetailsViewModel
+@{
+    var isIncome = Model.RecordTypeName == "Income";
+}
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <p class="eyebrow">@Model.RecordTypeName.ToUpperInvariant() DETAILS</p>
+        <h1>@Model.Category</h1>
+        <p>Record details are read-only.</p>
+    </div>
+    <a class="button-secondary" asp-controller="@Model.ControllerName" asp-action="Index">Back to @Model.RecordTypeName.ToLowerInvariant()</a>
+</section>
+<section class="panel transaction-detail-panel" aria-label="@Model.RecordTypeName details">
+    <div class="transaction-detail-amount @(isIncome ? "is-income" : "is-expense")">
+        <span>@Model.RecordTypeName</span>
+        <strong>@(isIncome ? "+" : "−")@Money.Format(Model.AmountInCents)</strong>
+    </div>
+    <dl class="transaction-facts">
+        <div><dt>Wallet</dt><dd>@Model.WalletName</dd></div>
+        <div><dt>Category</dt><dd>@Model.Category</dd></div>
+        <div><dt>Transaction date</dt><dd><time datetime="@Model.TransactionDate.ToString("O", CultureInfo.InvariantCulture)">@Model.TransactionDate.ToLocalTime().ToString("MMMM d, yyyy", CultureInfo.CurrentCulture)</time></dd></div>
+        <div><dt>Recorded</dt><dd><time datetime="@Model.CreatedAt.ToString("O", CultureInfo.InvariantCulture)">@Model.CreatedAt.ToLocalTime().ToString("MMMM d, yyyy", CultureInfo.CurrentCulture)</time></dd></div>
+        @if (!string.IsNullOrWhiteSpace(Model.Description))
+        {
+            <div class="transaction-description-fact"><dt>Description or notes</dt><dd>@Model.Description</dd></div>
+        }
+    </dl>
+    <p class="detail-integrity-note">Financial records are read-only to preserve wallet balance history.</p>
+</section>

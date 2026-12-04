@@ -1,0 +1,68 @@
+@model FinancialRecordFormViewModel
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <p class="eyebrow">NEW @Model.RecordTypeName.ToUpperInvariant()</p>
+        <h1>Record @Model.RecordTypeName.ToLowerInvariant()</h1>
+        <p>The wallet balance will update when this record is saved.</p>
+    </div>
+</section>
+
+<section class="panel financial-form-panel">
+    @if (Model.Wallets.Count == 0)
+    {
+        <div class="empty-state">
+            <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg></span>
+            <h2>Create a wallet first</h2>
+            <p>A wallet is needed before you can record @Model.RecordTypeName.ToLowerInvariant().</p>
+            <a class="button-primary" asp-controller="Wallet" asp-action="Create">Create wallet</a>
+        </div>
+    }
+    else
+    {
+        <form asp-controller="@Model.ControllerName" asp-action="Create" method="post" class="financial-form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="form-validation" role="alert"></div>
+
+            <div class="form-field">
+                <label asp-for="Input.WalletId">Wallet</label>
+                <select asp-for="Input.WalletId" required>
+                    <option value="">Choose a wallet</option>
+                    @foreach (var wallet in Model.Wallets)
+                    {
+                        <option value="@wallet.WalletId">@wallet.Name · @Money.Format(wallet.BalanceInCents) available</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.WalletId" class="field-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Input.AmountInPesos">Amount</label>
+                <div class="money-input-wrap"><span aria-hidden="true">₱</span><input asp-for="Input.AmountInPesos" type="number" min="0.01" step="0.01" inputmode="decimal" /></div>
+                <span asp-validation-for="Input.AmountInPesos" class="field-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Input.Category">@(Model.RecordTypeName == "Income" ? "Source or category" : "Category")</label>
+                <input asp-for="Input.Category" maxlength="100" autocomplete="off" placeholder="@(Model.RecordTypeName == "Income" ? "e.g. Salary" : "e.g. Groceries")" />
+                <span asp-validation-for="Input.Category" class="field-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Input.Description">Description or notes <span class="optional-label">(optional)</span></label>
+                <textarea asp-for="Input.Description" rows="3" maxlength="500"></textarea>
+                <span asp-validation-for="Input.Description" class="field-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Input.TransactionDate">Transaction date</label>
+                <input asp-for="Input.TransactionDate" type="date" />
+                <span asp-validation-for="Input.TransactionDate" class="field-error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button class="button-primary" type="submit">Record @Model.RecordTypeName.ToLowerInvariant()</button>
+                <a class="button-secondary" asp-controller="@Model.ControllerName" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    }
+</section>

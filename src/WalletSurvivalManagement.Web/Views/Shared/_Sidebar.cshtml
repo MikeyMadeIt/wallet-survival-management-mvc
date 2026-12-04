@@ -28,12 +28,18 @@
                 currentGroup = item.Group;
                 <div class="navigation-group-label">@item.Group</div>
             }
-            <a class="navigation-link @(item.Label == "Dashboard" && currentController == "Dashboard" ? "is-active" : "")"
-               asp-controller="@(item.Label == "Wallets" ? "Wallet" : "Dashboard")" asp-action="Index" asp-fragment="@(item.Label == "Wallets" ? null : item.Fragment)"
+            var navController = item.Label switch { "Wallets" => "Wallet", "Income" => "Income", "Expenses" => "Expense", _ => "Dashboard" };
+            var routeActive = currentController == navController && navController != "Dashboard";
+            var serverActive = routeActive || (item.Label == "Dashboard" && currentController == "Dashboard");
+            var navUrl = navController == "Dashboard"
+                ? Url.Action("Index", "Dashboard") + (string.IsNullOrEmpty(item.Fragment) ? "" : $"#{item.Fragment}")
+                : Url.Action("Index", navController);
+            <a class="navigation-link @(serverActive ? "is-active" : "")"
+               href="@navUrl"
                data-nav-link data-fragment="@item.Fragment"
-               data-nav-controller="@(item.Label == "Wallets" ? "Wallet" : "Dashboard")"
+               data-nav-controller="@navController"
                data-nav-action="Index"
-               aria-current="@(item.Label == "Dashboard" && currentController == "Dashboard" ? "page" : null)">
+               aria-current="@(serverActive ? "page" : null)">
                 <svg class="icon" aria-hidden="true"><use href="@Url.Content($"~/images/lucide-icons.svg#{item.Icon}")"></use></svg>
                 <span>@item.Label</span>
                 @if (item.Label == "Dashboard") { <span class="nav-indicator" aria-hidden="true"></span> }
