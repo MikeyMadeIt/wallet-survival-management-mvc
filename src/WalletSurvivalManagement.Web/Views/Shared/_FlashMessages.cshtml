@@ -1,12 +1,8 @@
-@if (TempData["SuccessMessage"] is string successMessage)
+@if (TempData["SuccessMessage"] is string successMessage && !string.IsNullOrWhiteSpace(successMessage))
 {
     <div class="flash-message flash-success" role="status">@successMessage</div>
 }
-@if (TempData["ErrorMessage"] is string errorMessage)
+@if (TempData["ErrorMessage"] is string errorMessage && !string.IsNullOrWhiteSpace(errorMessage))
 {
     <div class="flash-message flash-error" role="alert">@errorMessage</div>
-}
-@if (!ViewData.ModelState.IsValid)
-{
-    <div asp-validation-summary="All" class="flash-message flash-error" role="alert"></div>
 }

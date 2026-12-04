@@ -29,7 +29,7 @@
     {
         <form asp-controller="@Model.ControllerName" asp-action="Create" method="post" class="financial-form">
             @Html.AntiForgeryToken()
-            <div asp-validation-summary="ModelOnly" class="form-validation" role="alert"></div>
+            @await Html.PartialAsync("_ValidationSummary", ValidationSummary.ModelOnly)
 
             <div class="form-field">
                 <label asp-for="Input.WalletId">Wallet</label>

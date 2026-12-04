@@ -3,7 +3,18 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <script>
+        (() => {
+            let theme;
+            try { theme = localStorage.getItem("wallet-theme"); } catch { }
+            if (theme !== "light" && theme !== "dark") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = theme;
+            document.documentElement.style.colorScheme = theme;
+        })();
+    </script>
     <title>@ViewData["Title"] - Wallet Survival Management</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
@@ -24,6 +35,10 @@
                 </button>
                 <span class="topbar-context">Personal finance</span>
                 <span class="topbar-spacer"></span>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-theme-toggle>
+                    <svg class="icon theme-icon-sun" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#sun")"></use></svg>
+                    <svg class="icon theme-icon-moon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#moon")"></use></svg>
+                </button>
                 <span class="workspace-pill"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#shield-check")"></use></svg> Private workspace</span>
             </header>
 

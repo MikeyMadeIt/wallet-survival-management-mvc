@@ -5,7 +5,7 @@
 <section class="panel wallet-form-panel">
     <form asp-action="Create" method="post" class="wallet-form">
         @Html.AntiForgeryToken()
-        <div asp-validation-summary="ModelOnly" class="form-validation" role="alert"></div>
+        @await Html.PartialAsync("_ValidationSummary", ValidationSummary.ModelOnly)
         <div class="form-field">
             <label asp-for="Name">Wallet name</label>
             <input asp-for="Name" autocomplete="off" maxlength="100" aria-describedby="Name-hint" autofocus />

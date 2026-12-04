@@ -5,13 +5,15 @@
 }
 <section class="page-heading"><div class="page-heading-copy"><p class="eyebrow">INSIGHTS</p><h1>Financial reports</h1><p>Cash flow and expense trends for the dates you choose.</p></div></section>
 <form asp-action="Index" method="get" class="history-filter panel" aria-label="Select reporting period"><div class="form-field"><label for="startDate">From</label><input id="startDate" name="startDate" type="date" value="@from" required /></div><div class="form-field"><label for="endDate">To</label><input id="endDate" name="endDate" type="date" value="@to" required /></div><button class="button-primary" type="submit">Generate report</button></form>
-<div asp-validation-summary="All" class="validation-summary" role="alert"></div>
-@if(Model.ErrorMessage is not null){<div class="feedback feedback-error" role="alert">@Model.ErrorMessage</div>}
+@await Html.PartialAsync("_ValidationSummary", ValidationSummary.All)
 @if (!Model.HasData)
 {
-    <section class="panel data-unavailable" aria-labelledby="report-unavailable-title">
-        <div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span><h2 id="report-unavailable-title">Report data unavailable</h2><p>The report could not be calculated. Correct the selected period or try again shortly.</p></div>
-    </section>
+    @if (ViewData.ModelState.IsValid)
+    {
+        <section class="panel data-unavailable" role="alert" aria-labelledby="report-unavailable-title">
+            <div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span><h2 id="report-unavailable-title">Report data unavailable</h2><p>@(string.IsNullOrWhiteSpace(Model.ErrorMessage) ? "The report could not be calculated. Try again shortly." : Model.ErrorMessage)</p></div>
+        </section>
+    }
 }
 else
 {
