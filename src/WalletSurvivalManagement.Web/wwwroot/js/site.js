@@ -327,3 +327,162 @@ function initializeDatePicker(input) {
 }
 
 dateInputs.forEach(initializeDatePicker);
+
+// Replace native select presentation with an accessible custom listbox while
+// keeping the original select as the submitted, server-bound form control.
+const selectInputs = document.querySelectorAll("select");
+let activeSelect = null;
+
+function initializeCustomSelect(select) {
+    select.dataset.originalRequired = String(select.required);
+    select.dataset.valRequired = select.getAttribute("data-val-required") ?? "";
+    select.required = false;
+    const wrapper = document.createElement("div");
+    wrapper.className = "select-control";
+    select.parentNode.insertBefore(wrapper, select);
+    wrapper.append(select);
+    select.classList.add("select-input-native");
+    select.setAttribute("aria-hidden", "true");
+    select.tabIndex = -1;
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "select-trigger";
+    trigger.id = `${select.id || select.name.replaceAll(".", "_")}Custom`;
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-label", select.labels?.[0]?.textContent?.trim() || "Choose an option");
+    trigger.innerHTML = `<span class="select-trigger-label"></span><svg class="icon" aria-hidden="true"><use href="${iconSprite}#chevron-down"></use></svg>`;
+    wrapper.append(trigger);
+
+    select.labels?.forEach(label => {
+        if (label.htmlFor === select.id) label.htmlFor = trigger.id;
+    });
+
+    const field = select.closest(".form-field");
+    const error = field?.querySelector(`[data-valmsg-for="${CSS.escape(select.name)}"]`) ?? null;
+    if (error) trigger.setAttribute("aria-describedby", error.id || `${trigger.id}Error`);
+
+    const popover = document.createElement("div");
+    popover.className = "select-popover";
+    popover.setAttribute("role", "listbox");
+    popover.setAttribute("aria-label", select.labels?.[0]?.textContent?.trim() || "Options");
+    popover.hidden = true;
+    document.body.append(popover);
+
+    const label = trigger.querySelector(".select-trigger-label");
+    const options = () => [...select.options];
+    const selectedOption = () => select.options[select.selectedIndex] ?? null;
+    const syncLabel = () => {
+        const selected = selectedOption();
+        label.textContent = selected?.textContent?.trim() || "Choose an option";
+        trigger.setAttribute("aria-valuetext", label.textContent);
+        popover.querySelectorAll(".select-option").forEach((button, index) => {
+            const isSelected = options()[index] === selected;
+            button.setAttribute("aria-selected", String(isSelected));
+            button.querySelector(".select-option-check").hidden = !isSelected;
+        });
+    };
+    const renderOptions = () => {
+        popover.replaceChildren();
+        options().forEach((option, index) => {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className = "select-option";
+            item.setAttribute("role", "option");
+            item.setAttribute("aria-selected", String(option === selectedOption()));
+            item.disabled = option.disabled;
+            item.dataset.optionIndex = String(index);
+            item.innerHTML = `<span></span><svg class="icon select-option-check" aria-hidden="true"><use href="${iconSprite}#check"></use></svg>`;
+            item.querySelector("span").textContent = option.textContent.trim();
+            item.querySelector(".select-option-check").hidden = option !== selectedOption();
+            item.addEventListener("click", () => {
+                select.selectedIndex = index;
+                select.dispatchEvent(new Event("input", { bubbles: true }));
+                select.dispatchEvent(new Event("change", { bubbles: true }));
+                trigger.removeAttribute("aria-invalid");
+                if (error) { error.textContent = ""; error.hidden = true; }
+                syncLabel();
+                closeSelect(true);
+            });
+            popover.append(item);
+        });
+        syncLabel();
+    };
+    const placePopover = () => {
+        const bounds = trigger.getBoundingClientRect();
+        const width = Math.min(Math.max(bounds.width, 220), innerWidth - 24);
+        const height = Math.min(popover.scrollHeight || 200, innerHeight - 24);
+        let left = Math.min(Math.max(12, bounds.left), innerWidth - width - 12);
+        let top = bounds.bottom + 6;
+        if (top + height > innerHeight - 12 && bounds.top - height - 6 >= 12) top = bounds.top - height - 6;
+        top = Math.max(12, Math.min(top, innerHeight - height - 12));
+        popover.style.left = `${left}px`;
+        popover.style.top = `${top}px`;
+        popover.style.width = `${width}px`;
+    };
+    const closeSelect = (returnFocus = false) => {
+        popover.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+        window.setTimeout(() => { popover.hidden = true; }, 140);
+        if (activeSelect === popover) activeSelect = null;
+        if (returnFocus) trigger.focus();
+    };
+    const openSelect = (focusSelected = true) => {
+        if (activeSelect && activeSelect !== popover) activeSelect._close?.();
+        activeSelect = popover;
+        renderOptions();
+        popover.hidden = false;
+        placePopover();
+        trigger.setAttribute("aria-expanded", "true");
+        requestAnimationFrame(() => {
+            popover.classList.add("is-open");
+            const selected = popover.querySelector('[aria-selected="true"]:not(:disabled)');
+            const first = popover.querySelector(".select-option:not(:disabled)");
+            (focusSelected ? selected ?? first : first)?.focus();
+        });
+    };
+    popover._close = closeSelect;
+    trigger.addEventListener("click", () => popover.hidden ? openSelect() : closeSelect());
+    trigger.addEventListener("keydown", event => {
+        if (["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) {
+            event.preventDefault();
+            openSelect(event.key !== "ArrowUp");
+            if (event.key === "ArrowUp") popover.querySelector(".select-option:not(:disabled):last-of-type")?.focus();
+        }
+    });
+    popover.addEventListener("keydown", event => {
+        const items = [...popover.querySelectorAll(".select-option:not(:disabled)")];
+        const currentIndex = items.indexOf(document.activeElement);
+        let nextIndex = null;
+        if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % items.length;
+        else if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + items.length) % items.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = items.length - 1;
+        else if (event.key === "Escape") { event.preventDefault(); closeSelect(true); return; }
+        else if (event.key === "Tab") { closeSelect(); return; }
+        if (nextIndex !== null && items.length) { event.preventDefault(); items[nextIndex].focus(); }
+    });
+    document.addEventListener("pointerdown", event => {
+        if (!popover.hidden && !popover.contains(event.target) && !trigger.contains(event.target)) closeSelect();
+    });
+    window.addEventListener("resize", () => { if (!popover.hidden) placePopover(); });
+    window.addEventListener("scroll", () => { if (!popover.hidden) placePopover(); }, true);
+    select.addEventListener("change", syncLabel);
+    select.form?.addEventListener("reset", () => window.setTimeout(syncLabel));
+    select.form?.addEventListener("submit", event => {
+        const needsValue = select.dataset.originalRequired === "true";
+        if (!needsValue || select.value) return;
+        event.preventDefault();
+        trigger.setAttribute("aria-invalid", "true");
+        if (error) {
+            error.textContent = select.dataset.valRequired || "Choose an option.";
+            error.hidden = false;
+        }
+        trigger.focus();
+    }, true);
+
+    renderOptions();
+}
+
+selectInputs.forEach(initializeCustomSelect);
