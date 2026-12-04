@@ -39,7 +39,7 @@
 }
 else
 {
-<section class="summary-grid" id="financial-overview" aria-label="Financial overview">
+<section class="summary-grid dashboard-summary-grid" id="financial-overview" aria-label="Financial overview">
     <article class="summary-card balance-card">
         <div class="summary-top"><span class="summary-label">Total wallet balance</span><button class="balance-visibility" type="button" aria-label="Hide balance" aria-pressed="false" data-balance-toggle data-show-icon="@Url.Content("~/images/lucide-icons.svg#eye")" data-hide-icon="@Url.Content("~/images/lucide-icons.svg#eye-off")"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#eye")"></use></svg></button></div>
         <strong class="summary-value" data-balance-value="@Money.Format(Model.TotalBalanceInCents)">@Money.Format(Model.TotalBalanceInCents)</strong>
@@ -130,8 +130,8 @@ else
                         var isIncome = transaction.Type == TransactionType.Income;
                         <div class="transaction-row">
                             <span class="transaction-symbol @(isIncome ? "is-income" : "is-expense")"><svg class="icon" aria-hidden="true"><use href="@Url.Content(isIncome ? "~/images/lucide-icons.svg#arrow-down-left" : "~/images/lucide-icons.svg#arrow-up-right")"></use></svg></span>
-                            <div class="transaction-description-wrap"><div class="transaction-description">@(string.IsNullOrWhiteSpace(transaction.Description) ? transaction.Category : transaction.Description)</div><div class="transaction-meta">@transaction.Category · <time datetime="@transaction.TransactionDate.ToString("O", CultureInfo.InvariantCulture)">@transaction.TransactionDate.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</time></div></div>
-                            <strong class="transaction-amount @(isIncome ? "is-income" : "is-expense")">@item.DisplayAmount</strong>
+                            <div class="transaction-description-wrap"><div class="transaction-description">@(string.IsNullOrWhiteSpace(transaction.Description) ? transaction.Category : transaction.Description)</div><div class="transaction-meta">@transaction.Category</div></div>
+                            <div class="transaction-side"><time class="transaction-date" datetime="@transaction.TransactionDate.ToString("O", CultureInfo.InvariantCulture)">@transaction.TransactionDate.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</time><strong class="transaction-amount @(isIncome ? "is-income" : "is-expense")">@item.DisplayAmount</strong></div>
                         </div>
                     }
                 </div>
