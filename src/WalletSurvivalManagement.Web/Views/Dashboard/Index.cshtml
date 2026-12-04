@@ -1,0 +1,208 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var savingsPercent = Model.SavingsProgressPercentage?.ToString("0.#", CultureInfo.InvariantCulture) ?? "—";
+}
+
+<section class="page-heading" aria-labelledby="dashboard-heading">
+    <div class="page-heading-copy">
+        <p class="eyebrow">YOUR OVERVIEW</p>
+        <h1 id="dashboard-heading">Your money, at a glance</h1>
+        <p>A clear view of your wallets, spending, budgets, and savings.</p>
+    </div>
+    <form class="period-form" asp-controller="Dashboard" asp-action="Index" method="get" aria-label="Select dashboard period">
+        <div class="period-field">
+            <label for="startDate">From</label>
+            <input id="startDate" name="startDate" type="date" value="@Model.PeriodStart.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+        </div>
+        <div class="period-field">
+            <label for="endDate">To</label>
+            <input id="endDate" name="endDate" type="date" value="@Model.PeriodEnd.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" />
+        </div>
+        <button class="button-primary" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#calendar-days")"></use></svg>
+            Apply period
+        </button>
+    </form>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="dashboard-error" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg>
+        <span>@Model.ErrorMessage</span>
+    </div>
+}
+
+<section class="summary-grid" id="financial-overview" aria-label="Financial overview">
+    <article class="summary-card balance-card">
+        <div class="summary-top"><span class="summary-label">Total balance</span><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet")"></use></svg></span></div>
+        <strong class="summary-value">@Money.Format(Model.TotalBalanceInCents)</strong>
+        <span class="summary-note"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg>@Model.WalletCount wallet@(Model.WalletCount == 1 ? "" : "s")</span>
+    </article>
+    <article class="summary-card" id="income">
+        <div class="summary-top"><span class="summary-label">Income</span><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#trending-up")"></use></svg></span></div>
+        <strong class="summary-value">@Money.Format(Model.TotalIncomeInCents)</strong>
+        <span class="summary-note">Selected period · @Model.PeriodStart.ToString("MMM d", CultureInfo.InvariantCulture) – @Model.PeriodEnd.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</span>
+    </article>
+    <article class="summary-card" id="expenses">
+        <div class="summary-top"><span class="summary-label">Expenses</span><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#trending-down")"></use></svg></span></div>
+        <strong class="summary-value">@Money.Format(Model.TotalExpensesInCents)</strong>
+        <span class="summary-note">Selected period · @Model.PeriodStart.ToString("MMM d", CultureInfo.InvariantCulture) – @Model.PeriodEnd.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</span>
+    </article>
+    <article class="summary-card">
+        <div class="summary-top"><span class="summary-label">Savings progress</span><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#target")"></use></svg></span></div>
+        <strong class="summary-value">@Money.Format(Model.SavingsContributedInCents)</strong>
+        <span class="summary-note">@if (Model.SavingsTargetInCents > 0) { <text>@savingsPercent% of @Money.Format(Model.SavingsTargetInCents)</text> } else { <text>No savings goals yet</text> }</span>
+        @if (Model.SavingsProgressPercentage.HasValue)
+        {
+            <div class="summary-progress" role="progressbar" aria-label="Total savings goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@Model.SavingsProgressPercentage.Value.ToString("0.#", CultureInfo.InvariantCulture)"><span style="width: @Math.Clamp(Model.SavingsProgressPercentage.Value, 0m, 100m).ToString(CultureInfo.InvariantCulture)%"></span></div>
+        }
+    </article>
+</section>
+
+<div class="dashboard-grid">
+    <div class="dashboard-column">
+        <section class="panel" id="wallets" aria-labelledby="wallets-heading">
+            <header class="panel-header">
+                <div class="panel-title-wrap"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg></span><div><h2 id="wallets-heading">Your wallets</h2><p>Available balances across your wallets</p></div></div>
+                <a class="panel-action" href="#wallets" aria-label="Go to wallet overview">Wallets <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+            </header>
+            <div class="panel-rule"></div>
+            @if (Model.Wallets.Count == 0)
+            {
+                <div class="empty-state">
+                    <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet")"></use></svg></span>
+                    <h3>No wallets yet</h3>
+                    <p>Your wallets and available balances will appear here when you add your first wallet.</p>
+                    <a class="empty-link" asp-controller="Dashboard" asp-action="Index" asp-fragment="wallets">Wallet overview <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                </div>
+            }
+            else
+            {
+                <div class="wallet-list">
+                    @foreach (var wallet in Model.Wallets)
+                    {
+                        <div class="wallet-row">
+                            <span class="wallet-avatar" aria-hidden="true">@wallet.Name.Trim().Substring(0, 1).ToUpperInvariant()</span>
+                            <div class="wallet-description"><div class="wallet-name">@wallet.Name</div><div class="wallet-hint">Available balance</div></div>
+                            <strong class="wallet-balance">@Money.Format(wallet.BalanceInCents)</strong>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="panel" id="transactions" aria-labelledby="transactions-heading">
+            <header class="panel-header">
+                <div class="panel-title-wrap"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#receipt-text")"></use></svg></span><div><h2 id="transactions-heading">Recent transactions</h2><p>Your latest recorded activity</p></div></div>
+                <a class="panel-action" href="#transactions" aria-label="Go to recent transactions">Activity <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+            </header>
+            <div class="panel-rule"></div>
+            @if (Model.RecentTransactions.Count == 0)
+            {
+                <div class="empty-state">
+                    <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#receipt-text")"></use></svg></span>
+                    <h3>No activity to show</h3>
+                    <p>Income and expense records will appear here as you track your finances.</p>
+                    <a class="empty-link" asp-controller="Dashboard" asp-action="Index" asp-fragment="income">View period totals <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                </div>
+            }
+            else
+            {
+                <div class="transaction-list">
+                    @foreach (var item in Model.RecentTransactions)
+                    {
+                        var transaction = item.Transaction;
+                        var isIncome = transaction.Type == TransactionType.Income;
+                        <div class="transaction-row">
+                            <span class="transaction-symbol @(isIncome ? "is-income" : "is-expense")"><svg class="icon" aria-hidden="true"><use href="@Url.Content(isIncome ? "~/images/lucide-icons.svg#arrow-down-left" : "~/images/lucide-icons.svg#arrow-up-right")"></use></svg></span>
+                            <div class="transaction-description-wrap"><div class="transaction-description">@(string.IsNullOrWhiteSpace(transaction.Description) ? transaction.Category : transaction.Description)</div><div class="transaction-meta">@transaction.Category · <time datetime="@transaction.TransactionDate.ToString("O", CultureInfo.InvariantCulture)">@transaction.TransactionDate.ToString("MMM d, yyyy", CultureInfo.InvariantCulture)</time></div></div>
+                            <strong class="transaction-amount @(isIncome ? "is-income" : "is-expense")">@item.DisplayAmount</strong>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+
+    <div class="dashboard-column">
+        <section class="panel" id="budgets" aria-labelledby="budgets-heading">
+            <header class="panel-header">
+                <div class="panel-title-wrap"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#chart-no-axes-column-increasing")"></use></svg></span><div><h2 id="budgets-heading">Active budgets</h2><p>Spending within current budget periods</p></div></div>
+                <a class="panel-action" href="#budgets" aria-label="Go to budget overview">Budgets <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+            </header>
+            <div class="panel-rule"></div>
+            @if (Model.ActiveBudgets.Count == 0)
+            {
+                <div class="empty-state">
+                    <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#chart-no-axes-column-increasing")"></use></svg></span>
+                    <h3>No active budgets</h3>
+                    <p>Budgets active today will show their recorded expense totals and remaining limits here.</p>
+                    <a class="empty-link" asp-controller="Dashboard" asp-action="Index" asp-fragment="budgets">Budget overview <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                </div>
+            }
+            else
+            {
+                <div class="budget-list">
+                    @foreach (var budget in Model.ActiveBudgets)
+                    {
+                        var isOverBudget = budget.OverBudgetInCents > 0;
+                        <div class="budget-item">
+                            <div class="budget-top"><div><div class="budget-name">@budget.Budget.Name</div><div class="budget-category">@budget.Budget.Category</div></div><span class="budget-percent">@budget.UsagePercentage.ToString("0.#", CultureInfo.InvariantCulture)%</span></div>
+                            <div class="progress-track @(isOverBudget ? "is-over" : "")" role="progressbar" aria-label="@budget.Budget.Name budget usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@budget.UsagePercentage.ToString("0.#", CultureInfo.InvariantCulture)"><span style="width: @budget.ProgressWidth.ToString(CultureInfo.InvariantCulture)%"></span></div>
+                            <div class="budget-foot"><span>@Money.Format(budget.SpentInCents) spent of @Money.Format(budget.Budget.AmountLimitInCents)</span><strong class="@(isOverBudget ? "over-budget" : "")">@(isOverBudget ? $"{Money.Format(budget.OverBudgetInCents)} over" : $"{Money.Format(budget.RemainingInCents)} left")</strong></div>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="panel" id="savings" aria-labelledby="savings-heading">
+            <header class="panel-header">
+                <div class="panel-title-wrap"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#piggy-bank")"></use></svg></span><div><h2 id="savings-heading">Savings goals</h2><p>Progress from recorded contributions</p></div></div>
+                <a class="panel-action" href="#savings" aria-label="Go to savings overview">Savings <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+            </header>
+            <div class="panel-rule"></div>
+            @if (Model.SavingsGoals.Count == 0)
+            {
+                <div class="empty-state">
+                    <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#target")"></use></svg></span>
+                    <h3>No savings goals yet</h3>
+                    <p>Create a goal to see progress from contributions made out of your wallets.</p>
+                    <a class="empty-link" asp-controller="Dashboard" asp-action="Index" asp-fragment="savings">Savings overview <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                </div>
+            }
+            else
+            {
+                <div class="savings-list">
+                    @foreach (var goal in Model.SavingsGoals)
+                    {
+                        <div class="savings-item">
+                            <div class="savings-top"><div><div class="savings-name">@goal.SavingsGoal.Name</div><div class="savings-target-date">@(goal.SavingsGoal.TargetDate?.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) ?? "No target date")</div></div><span class="savings-percent">@goal.ProgressPercentage.ToString("0.#", CultureInfo.InvariantCulture)%</span></div>
+                            <div class="progress-track" role="progressbar" aria-label="@goal.SavingsGoal.Name savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@goal.ProgressPercentage.ToString("0.#", CultureInfo.InvariantCulture)"><span style="width: @goal.ProgressWidth.ToString(CultureInfo.InvariantCulture)%"></span></div>
+                            <div class="savings-foot"><span class="savings-value">@Money.Format(goal.ContributedInCents) saved</span><span class="savings-value">@Money.Format(goal.SavingsGoal.TargetAmountInCents) target</span></div>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="panel survival-panel" id="reports" aria-labelledby="survival-heading">
+            <div class="survival-content">
+                <div class="survival-label"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#clock-3")"></use></svg><span id="survival-heading">Estimated wallet runway</span></div>
+                @if (Model.SurvivalEstimate is not null)
+                {
+                    <div class="survival-value">@Model.SurvivalEstimate.EstimatedSurvivalDays?.ToString("0.#", CultureInfo.InvariantCulture) <span>days</span></div>
+                    <p class="survival-copy">Based on recorded expenses during the observation period below. Past spending does not guarantee future spending.</p>
+                }
+                else
+                {
+                    <div class="survival-value">— <span>days</span></div>
+                    <p class="survival-copy">@(Model.SurvivalMessage ?? "A survival estimate appears when wallets and recorded expenses are available for this period.")</p>
+                }
+                <div class="survival-period"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#calendar-days")"></use></svg>@Model.PeriodStart.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) – @Model.PeriodEnd.ToString("MMM d, yyyy", CultureInfo.InvariantCulture) · @((Model.PeriodEnd.Date - Model.PeriodStart.Date).Days + 1) days observed</div>
+            </div>
+        </section>
+    </div>
+</div>

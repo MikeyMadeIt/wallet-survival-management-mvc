@@ -1,0 +1,43 @@
+@{
+    var items = new[]
+    {
+        (Label: "Dashboard", Icon: "layout-dashboard", Fragment: "", Group: "Overview"),
+        (Label: "Wallets", Icon: "wallet-cards", Fragment: "wallets", Group: "Manage"),
+        (Label: "Income", Icon: "arrow-down-left", Fragment: "income", Group: "Manage"),
+        (Label: "Expenses", Icon: "arrow-up-right", Fragment: "expenses", Group: "Manage"),
+        (Label: "Budgets", Icon: "chart-no-axes-column-increasing", Fragment: "budgets", Group: "Manage"),
+        (Label: "Savings", Icon: "piggy-bank", Fragment: "savings", Group: "Manage"),
+        (Label: "Transactions", Icon: "receipt-text", Fragment: "transactions", Group: "Insights"),
+        (Label: "Reports", Icon: "chart-pie", Fragment: "reports", Group: "Insights")
+    };
+    var currentGroup = "";
+}
+<div class="sidebar-inner">
+    <a class="brand" asp-controller="Dashboard" asp-action="Index" aria-label="Wallet Survival Management dashboard">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg></span>
+        <span class="brand-name">Wallet<span> Survival</span></span>
+    </a>
+    <div class="sidebar-caption">PERSONAL FINANCE</div>
+    <nav class="navigation" aria-label="Main navigation">
+        @foreach (var item in items)
+        {
+            if (currentGroup != item.Group)
+            {
+                currentGroup = item.Group;
+                <div class="navigation-group-label">@item.Group</div>
+            }
+            <a class="navigation-link @(item.Label == "Dashboard" ? "is-active" : "")"
+               asp-controller="Dashboard" asp-action="Index" asp-fragment="@item.Fragment"
+               data-nav-link data-fragment="@item.Fragment"
+               aria-current="@(item.Label == "Dashboard" ? "page" : null)">
+                <svg class="icon" aria-hidden="true"><use href="@Url.Content($"~/images/lucide-icons.svg#{item.Icon}")"></use></svg>
+                <span>@item.Label</span>
+                @if (item.Label == "Dashboard") { <span class="nav-indicator" aria-hidden="true"></span> }
+            </a>
+        }
+    </nav>
+    <div class="sidebar-bottom">
+        <div class="sidebar-tip-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#sparkles")"></use></svg></div>
+        <p>Small steps make money feel more manageable.</p>
+    </div>
+</div>

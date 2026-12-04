@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/WalletSurvivalManagement.Web/WalletSurvivalManagement.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WalletSurvivalManagement.Tests/WalletSurvivalManagement.Tests.csproj" />
+  </Folder>
 </Solution>

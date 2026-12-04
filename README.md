@@ -22,7 +22,14 @@ The application listens at the local URL printed by `dotnet run`.
 - `wwwroot/css`, `wwwroot/js`, and `wwwroot/images` contain frontend assets.
 - `App_Data` is the application data directory.
 
-The SQLite file path is based on the web project's content root and will be `App_Data/wallet-survival-management.db`. The directory is created at startup. No tables or database file are created until a later phase adds and applies migrations.
+The SQLite file path is based on the web project's content root and is `App_Data/wallet-survival-management.db`. The directory is created at startup. The `InitialCreate` migration defines the wallet, transaction, budget, savings goal, and savings contribution tables. Apply it with:
+
+```sh
+dotnet tool restore
+dotnet ef database update --project src/WalletSurvivalManagement.Web
+```
+
+The application does not apply migrations automatically at startup.
 
 ## EF Core tooling
 

@@ -3,35 +3,37 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f7f5" />
+    <meta name="theme-color" content="#f4f7fb" />
     <title>@ViewData["Title"] - Wallet Survival Management</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="app-shell">
-        <aside class="sidebar" id="primary-navigation">
-            <a class="brand" asp-controller="Home" asp-action="Index">
-                <span class="brand-mark" aria-hidden="true">W</span>
-                <span>Wallet <span class="brand-light">Survival</span></span>
-            </a>
-            <nav class="navigation" aria-label="Main navigation">
-                <a class="navigation-link" asp-controller="Home" asp-action="Index">Overview</a>
-                <a class="navigation-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
-            </nav>
-            <div class="sidebar-note">Personal finance, made clearer.</div>
+        <button class="sidebar-scrim" type="button" aria-label="Close navigation" hidden></button>
+        <aside class="sidebar" id="primary-navigation" aria-label="Application navigation">
+            <partial name="_Sidebar" />
         </aside>
 
         <div class="main-panel">
             <header class="topbar">
                 <button class="menu-toggle" type="button" aria-controls="primary-navigation"
                         aria-expanded="false" aria-label="Open navigation">
-                    <span></span><span></span><span></span>
+                    <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#menu")"></use></svg>
                 </button>
-                <span class="topbar-label">Wallet Survival Management</span>
+                <span class="topbar-context">Personal finance</span>
+                <span class="topbar-spacer"></span>
+                <span class="workspace-pill"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#shield-check")"></use></svg> Private workspace</span>
             </header>
 
-            <main class="page-content" id="main-content">
+            <main class="page-content" id="main-content" tabindex="-1">
+                <partial name="_FlashMessages" />
                 @RenderBody()
+                <footer class="page-footer">
+                    <span>Wallet Survival Management</span>
+                    <span>Personal finances, clearly organized.</span>
+                </footer>
             </main>
         </div>
     </div>

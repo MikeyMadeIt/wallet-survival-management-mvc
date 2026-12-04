@@ -1,0 +1,12 @@
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="flash-message flash-success" role="status">@successMessage</div>
+}
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="flash-message flash-error" role="alert">@errorMessage</div>
+}
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="All" class="flash-message flash-error" role="alert"></div>
+}
