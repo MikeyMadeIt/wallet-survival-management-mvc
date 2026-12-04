@@ -1,0 +1,29 @@
+@model FinancialReportViewModel
+@{
+    var from = Model.StartDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    var to = Model.EndDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}
+<section class="page-heading"><div class="page-heading-copy"><p class="eyebrow">INSIGHTS</p><h1>Financial reports</h1><p>Cash flow and expense trends for the dates you choose.</p></div></section>
+<form asp-action="Index" method="get" class="history-filter panel" aria-label="Select reporting period"><div class="form-field"><label for="startDate">From</label><input id="startDate" name="startDate" type="date" value="@from" required /></div><div class="form-field"><label for="endDate">To</label><input id="endDate" name="endDate" type="date" value="@to" required /></div><button class="button-primary" type="submit">Generate report</button></form>
+<div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+@if(Model.ErrorMessage is not null){<div class="feedback feedback-error" role="alert">@Model.ErrorMessage</div>}
+<section class="summary-grid" aria-label="Cash flow summary">
+    <article class="summary-card"><p>Total income</p><strong class="is-income">@Money.Format(Model.TotalIncomeInCents)</strong></article><article class="summary-card"><p>Total expenses</p><strong class="is-expense">@Money.Format(Model.TotalExpensesInCents)</strong></article><article class="summary-card"><p>Net cash flow</p><strong>@Money.Format(Model.NetCashFlowInCents)</strong></article>
+</section>
+<section class="report-grid">
+    <article class="panel report-panel"><div class="panel-title-wrap"><h2>Expenses by category</h2></div>
+        @if(Model.CategoryExpenses.Count == 0){<div class="empty-state compact"><p>No expenses in this period.</p></div>}else{<div class="report-rows">@foreach(var row in Model.CategoryExpenses){<div class="report-row"><span>@row.Category</span><strong>@Money.Format(row.AmountInCents)</strong></div>}</div>}
+    </article>
+    <article class="panel report-panel"><div class="panel-title-wrap"><h2>Spending by wallet</h2></div>
+        @if(Model.WalletExpenses.Count == 0){<div class="empty-state compact"><p>No wallet expenses in this period.</p></div>}else{<div class="report-rows">@foreach(var row in Model.WalletExpenses){<div class="report-row"><span>@row.WalletName</span><strong>@Money.Format(row.AmountInCents)</strong></div>}</div>}
+    </article>
+    <article class="panel report-panel"><div class="panel-title-wrap"><h2>Budget performance</h2></div><p class="muted-copy">Budgets overlapping the report period; spending is measured over each budget’s own date range.</p>
+        @if(Model.Budgets.Count == 0){<div class="empty-state compact"><p>No budgets overlap this period.</p></div>}else{<div class="report-rows">@foreach(var row in Model.Budgets){<div class="report-row"><span><strong>@row.Name</strong><small>@row.Category · @row.StartDate.ToString("MMM d, yyyy") – @row.EndDate.ToString("MMM d, yyyy")</small></span><span>@Money.Format(row.SpentInCents) / @Money.Format(row.LimitInCents)<small>@(row.SpentInCents > row.LimitInCents ? "Over budget" : $"{row.UsagePercentage:0.#}% used")</small></span></div>}</div>}
+    </article>
+    <article class="panel report-panel"><div class="panel-title-wrap"><h2>Savings progress</h2></div><p class="muted-copy">Current progress from savings contributions. Contributions are not included as expenses.</p>
+        @if(Model.SavingsGoals.Count == 0){<div class="empty-state compact"><p>No savings goals yet.</p></div>}else{<div class="report-rows">@foreach(var row in Model.SavingsGoals){<div class="report-row"><span><strong>@row.Name</strong><small>@Money.Format(row.ContributedInCents) saved</small></span><span>@Money.Format(row.TargetInCents)<small>@row.ProgressPercentage.ToString("0.#")% · @Money.Format(row.RemainingInCents) remaining</small></span></div>}</div>}
+    </article>
+</section>
+<section class="panel report-panel survival-report"><div class="panel-title-wrap"><h2>Historical survival estimate</h2></div>
+@if(Model.SurvivalEstimate is { IsAvailable: true, EstimatedSurvivalDays: not null } estimate){<p>At the historical average expense rate of <strong>@Money.Format((long)estimate.AverageDailyExpenseInCents!.Value)</strong> per day, current balances would last approximately <strong>@estimate.EstimatedSurvivalDays.Value.ToString("0.#") days</strong>.</p>}else{<p>@(Model.SurvivalEstimate?.Message ?? "A historical estimate is unavailable for this period.")</p>}
+<p class="muted-copy">This is a historical estimate based on the selected period and current wallet balances. It is not a prediction or guarantee of future financial conditions.</p></section>

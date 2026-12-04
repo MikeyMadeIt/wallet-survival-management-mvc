@@ -96,7 +96,7 @@
         <section class="panel" id="transactions" aria-labelledby="transactions-heading">
             <header class="panel-header">
                 <div class="panel-title-wrap"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#receipt-text")"></use></svg></span><div><h2 id="transactions-heading">Recent transactions</h2><p>Your latest recorded activity</p></div></div>
-                <a class="panel-action" href="#transactions" aria-label="Go to recent transactions">Activity <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                <a class="panel-action" asp-controller="Transactions" asp-action="Index" aria-label="View complete transaction history">All activity <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
             </header>
             <div class="panel-rule"></div>
             @if (Model.RecentTransactions.Count == 0)

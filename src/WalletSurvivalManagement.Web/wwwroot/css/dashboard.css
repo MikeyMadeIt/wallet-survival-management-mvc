@@ -204,6 +204,7 @@
 .history-filter .form-field { gap: 5px; }
 .history-filter label { padding-left: 2px; color: #758399; font-size: 10px; font-weight: 700; }
 .history-filter input { width: 100%; min-height: 36px; padding: 6px 8px; border: 1px solid #e5eaf0; border-radius: 7px; background: #fbfcfe; color: #394b62; font: inherit; font-size: 11px; }
+.history-filter select { width: 100%; min-height: 36px; padding: 6px 8px; border: 1px solid #e5eaf0; border-radius: 7px; background: #fbfcfe; color: #394b62; font: inherit; font-size: 11px; }
 .history-filter .button-primary, .history-filter .button-secondary { min-height: 36px; white-space: nowrap; }
 .history-filter .button-primary .icon { width: 14px; height: 14px; }
 .record-history-panel { overflow: hidden; }
@@ -232,6 +233,23 @@
 .transaction-facts .transaction-description-fact { grid-column: 1 / -1; }
 .detail-integrity-note { margin: 0; padding-top: 15px; border-top: 1px solid #edf1f5; color: #8290a2; font-size: 10px; line-height: 1.5; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.report-panel { min-width: 0; padding: 20px; }
+.report-panel h2 { margin: 0; color: #2c4059; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 800; }
+.report-rows { display: grid; }
+.report-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #eef1f5; color: #52657d; font-size: 11px; }
+.report-row:last-child { border-bottom: 0; }
+.report-row > span { min-width: 0; overflow-wrap: anywhere; }
+.report-row > span:last-child, .report-row > strong { color: #344961; font-weight: 700; text-align: right; white-space: nowrap; }
+.report-row small { display: block; margin-top: 4px; color: #8290a2; font-size: 10px; font-weight: 400; white-space: normal; }
+.report-panel .muted-copy, .muted-copy { color: #8290a2; font-size: 10px; line-height: 1.55; }
+.survival-report { margin-bottom: 18px; }
+.survival-report > p { color: #52657d; font-size: 12px; line-height: 1.7; }
+.empty-state.compact { padding: 18px 5px; }
+.validation-summary:empty { display: none; }
+.validation-summary:not(:empty) { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #edc4c4; border-radius: 8px; background: #fff4f3; color: #994b4b; font-size: 12px; }
+.validation-summary ul { margin: 0; padding-left: 18px; }
+@media (max-width: 760px) { .report-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) {
     .history-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .history-category-field { grid-column: 1 / -1; }

@@ -1,0 +1,12 @@
+@model TransactionDetailsPageViewModel
+@{
+    var transaction = Model.Transaction;
+    ViewData["Title"] = "Transaction details";
+}
+<section class="page-heading"><div class="page-heading-copy"><p class="eyebrow">TRANSACTION</p><h1>Transaction details</h1><p>Recorded financial activity.</p></div><a class="button-secondary" asp-action="Index">Back to history</a></section>
+<section class="panel detail-panel"><dl class="detail-list">
+    <div><dt>Type</dt><dd>@transaction.Type</dd></div><div><dt>Amount</dt><dd><strong class="record-amount @(transaction.Type == TransactionType.Income ? "is-income" : "is-expense")">@Money.Format(transaction.AmountInCents)</strong></dd></div>
+    <div><dt>Date</dt><dd>@transaction.TransactionDate.ToLocalTime().ToString("MMMM d, yyyy", CultureInfo.CurrentCulture)</dd></div><div><dt>Category or source</dt><dd>@transaction.Category</dd></div>
+    <div><dt>Wallet</dt><dd>@transaction.Wallet.Name</dd></div><div><dt>Description</dt><dd>@(string.IsNullOrWhiteSpace(transaction.Description) ? "—" : transaction.Description)</dd></div>
+    <div><dt>Recorded</dt><dd>@transaction.CreatedAt.ToLocalTime().ToString("MMMM d, yyyy h:mm tt", CultureInfo.CurrentCulture)</dd></div>
+</dl></section>

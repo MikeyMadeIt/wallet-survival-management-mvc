@@ -28,7 +28,7 @@
                 currentGroup = item.Group;
                 <div class="navigation-group-label">@item.Group</div>
             }
-            var navController = item.Label switch { "Wallets" => "Wallet", "Income" => "Income", "Expenses" => "Expense", "Budgets" => "Budget", "Savings" => "Savings", _ => "Dashboard" };
+            var navController = item.Label switch { "Wallets" => "Wallet", "Income" => "Income", "Expenses" => "Expense", "Budgets" => "Budget", "Savings" => "Savings", "Transactions" => "Transactions", "Reports" => "FinancialReports", _ => "Dashboard" };
             var routeActive = currentController == navController && navController != "Dashboard";
             var serverActive = routeActive || (item.Label == "Dashboard" && currentController == "Dashboard");
             var navUrl = navController == "Dashboard"

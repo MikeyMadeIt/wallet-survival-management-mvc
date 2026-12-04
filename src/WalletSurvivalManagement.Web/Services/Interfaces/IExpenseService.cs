@@ -9,4 +9,6 @@ public interface IExpenseService
     Task<ServiceResult<long>> GetTotalAsync(DateTime startDate, DateTime endDate, CancellationToken cancellationToken = default);
     Task<ServiceResult<IReadOnlyDictionary<string, long>>> GetCategoryTotalsAsync(
         DateTime? startDate = null, DateTime? endDate = null, CancellationToken cancellationToken = default);
+    Task<ServiceResult<IReadOnlyDictionary<int, long>>> GetWalletTotalsAsync(
+        DateTime startDate, DateTime endDate, CancellationToken cancellationToken = default);
 }

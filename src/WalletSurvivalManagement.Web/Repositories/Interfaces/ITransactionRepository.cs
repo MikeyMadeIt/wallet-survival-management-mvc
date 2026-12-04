@@ -18,6 +18,10 @@ public interface ITransactionRepository
         DateTime startDate,
         DateTime endDate,
         CancellationToken cancellationToken = default);
+    Task<IReadOnlyDictionary<int, long>> GetExpenseTotalsByWalletAsync(
+        DateTime startDate,
+        DateTime endDate,
+        CancellationToken cancellationToken = default);
     Task<long> GetTransactionTotalAsync(
         TransactionType type,
         DateTime startDate,

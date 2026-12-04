@@ -1,0 +1,27 @@
+@model TransactionHistoryPageViewModel
+@{
+    var filter = Model.Filter;
+    var from = filter.StartDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    var to = filter.EndDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}
+<section class="page-heading"><div class="page-heading-copy"><p class="eyebrow">INSIGHTS</p><h1>Transaction history</h1><p>Search and review recorded income and expenses.</p></div></section>
+<div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+<form class="history-filter panel" asp-action="Index" method="get" aria-label="Filter transaction history">
+    <div class="form-field"><label for="walletId">Wallet</label><select id="walletId" name="walletId"><option value="">All wallets</option>@foreach (var wallet in Model.Wallets){<option value="@wallet.WalletId" selected="@(filter.WalletId == wallet.WalletId)">@wallet.Name</option>}</select></div>
+    <div class="form-field"><label for="type">Type</label><select id="type" name="type"><option value="">Income and expenses</option><option value="Income" selected="@(filter.Type == TransactionType.Income)">Income</option><option value="Expense" selected="@(filter.Type == TransactionType.Expense)">Expense</option></select></div>
+    <div class="form-field"><label for="category">Category or source</label><input id="category" name="category" value="@filter.Category" maxlength="100" /></div>
+    <div class="form-field"><label for="keyword">Search description or category</label><input id="keyword" name="keyword" value="@filter.Keyword" maxlength="100" /></div>
+    <div class="form-field"><label for="startDate">From</label><input id="startDate" name="startDate" type="date" value="@from" /></div><div class="form-field"><label for="endDate">To</label><input id="endDate" name="endDate" type="date" value="@to" /></div>
+    <div class="form-field"><label for="sort">Sort this page by</label><select id="sort" name="sort"><option value="DateDescending" selected="@(filter.Sort == WalletSurvivalManagement.Web.Algorithms.TransactionSortOrder.DateDescending)">Date: newest first</option><option value="DateAscending" selected="@(filter.Sort == WalletSurvivalManagement.Web.Algorithms.TransactionSortOrder.DateAscending)">Date: oldest first</option><option value="AmountDescending" selected="@(filter.Sort == WalletSurvivalManagement.Web.Algorithms.TransactionSortOrder.AmountDescending)">Amount: highest first</option><option value="AmountAscending" selected="@(filter.Sort == WalletSurvivalManagement.Web.Algorithms.TransactionSortOrder.AmountAscending)">Amount: lowest first</option></select></div>
+    <button class="button-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#search")"></use></svg> Apply filters</button><a class="button-secondary" asp-action="Index">Clear</a>
+</form>
+<section class="panel record-history-panel" aria-label="Transactions"><div class="history-summary"><span>@Model.TotalCount record@(Model.TotalCount == 1 ? "" : "s")</span>@if(Model.PageCount > 0){<span>Page @Model.PageNumber of @Model.PageCount</span>}</div>
+@if(Model.Items.Count == 0){<div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#receipt-text")"></use></svg></span><h2>No transactions found</h2><p>Recorded income and expenses will appear here. Change the filters if you expected a record.</p></div>}
+else
+{
+<div class="history-table-wrap"><table class="history-table"><thead><tr><th>Date</th><th>Type</th><th>Category or source</th><th>Description</th><th>Wallet</th><th class="amount-column">Amount</th><th><span class="visually-hidden">Details</span></th></tr></thead><tbody>
+@foreach(var item in Model.Items){var isIncome = item.Type == TransactionType.Income;<tr><td><time datetime="@item.Date.ToString("O", CultureInfo.InvariantCulture)">@item.Date.ToLocalTime().ToString("MMM d, yyyy", CultureInfo.CurrentCulture)</time></td><td><span class="record-category">@item.Type</span></td><td>@item.Category</td><td>@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</td><td>@item.Wallet</td><td class="amount-column"><strong class="record-amount @(isIncome ? "is-income" : "is-expense")">@(isIncome ? "+" : "−")@Money.Format(item.AmountInCents)</strong></td><td><a class="history-details-link" asp-action="Details" asp-route-id="@item.Id">Details<span class="visually-hidden"> for @item.Category</span></a></td></tr>}
+</tbody></table></div>
+@if(Model.PageCount > 1){<nav class="history-pagination" aria-label="Transaction history pages">@if(Model.PageNumber > 1){<a class="button-secondary" asp-action="Index" asp-route-type="@filter.Type" asp-route-walletId="@filter.WalletId" asp-route-category="@filter.Category" asp-route-keyword="@filter.Keyword" asp-route-startDate="@from" asp-route-endDate="@to" asp-route-sort="@filter.Sort" asp-route-page="@(Model.PageNumber - 1)">Previous</a>}<span>Page @Model.PageNumber of @Model.PageCount</span>@if(Model.PageNumber < Model.PageCount){<a class="button-secondary" asp-action="Index" asp-route-type="@filter.Type" asp-route-walletId="@filter.WalletId" asp-route-category="@filter.Category" asp-route-keyword="@filter.Keyword" asp-route-startDate="@from" asp-route-endDate="@to" asp-route-sort="@filter.Sort" asp-route-page="@(Model.PageNumber + 1)">Next</a>}</nav>}
+}
+<p class="muted-copy">Sorting applies to the records on this page. Page selection remains ordered by newest transaction date.</p></section>

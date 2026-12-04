@@ -23,6 +23,7 @@ public sealed class TransactionService(
         if (filter.WalletId is <= 0) return ServiceResult<PagedResult<Transaction>>.Failure("Wallet ID must be positive.");
         if (filter.StartDate.HasValue && filter.EndDate.HasValue && filter.StartDate > filter.EndDate)
             return ServiceResult<PagedResult<Transaction>>.Failure("Date range is invalid.", "Start date must not be after end date.");
+        if (filter.Keyword?.Length > 100) return ServiceResult<PagedResult<Transaction>>.Failure("Search text must be 100 characters or fewer.");
         if (filter.PageNumber < 1 || filter.PageNumber > 1_000_000 || filter.PageSize < 1 || filter.PageSize > 100)
             return ServiceResult<PagedResult<Transaction>>.Failure("Pagination values are invalid.", "Page must be 1 or greater and page size must be between 1 and 100.");
 
@@ -144,6 +145,7 @@ public sealed class TransactionService(
         if (filter.Type.HasValue && !Enum.IsDefined(filter.Type.Value)) return "Transaction type is invalid.";
         if (filter.WalletId is <= 0) return "Wallet ID must be positive.";
         if (filter.StartDate.HasValue && filter.EndDate.HasValue && filter.StartDate > filter.EndDate) return "Date range is invalid.";
+        if (filter.Keyword?.Length > 100) return "Search text must be 100 characters or fewer.";
         if (filter.PageNumber < 1 || filter.PageNumber > 1_000_000 || filter.PageSize < 1 || filter.PageSize > 100) return "Pagination values are invalid.";
         return null;
     }

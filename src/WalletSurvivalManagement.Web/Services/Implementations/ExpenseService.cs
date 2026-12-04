@@ -60,4 +60,21 @@ public sealed class ExpenseService : IExpenseService
             return ServiceResult<IReadOnlyDictionary<string, long>>.Failure("Expense totals could not be calculated.");
         }
     }
+
+    public async Task<ServiceResult<IReadOnlyDictionary<int, long>>> GetWalletTotalsAsync(
+        DateTime startDate, DateTime endDate, CancellationToken cancellationToken = default)
+    {
+        if (endDate.Date < startDate.Date) return ServiceResult<IReadOnlyDictionary<int, long>>.Failure("Date range is invalid.");
+        try
+        {
+            return ServiceResult<IReadOnlyDictionary<int, long>>.Success(
+                await _transactions.GetExpenseTotalsByWalletAsync(startDate, endDate, cancellationToken));
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Could not calculate expense totals by wallet.");
+            return ServiceResult<IReadOnlyDictionary<int, long>>.Failure("Expense totals by wallet could not be calculated.");
+        }
+    }
 }

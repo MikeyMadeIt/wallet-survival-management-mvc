@@ -83,6 +83,19 @@ public sealed class TransactionRepository(ApplicationDbContext dbContext) : ITra
         return await query.SumAsync(transaction => (long?)transaction.AmountInCents, cancellationToken) ?? 0L;
     }
 
+    public async Task<IReadOnlyDictionary<int, long>> GetExpenseTotalsByWalletAsync(
+        DateTime startDate, DateTime endDate, CancellationToken cancellationToken = default)
+    {
+        var (start, exclusiveEnd) = DateBounds(startDate, endDate);
+        var query = dbContext.Transactions.AsNoTracking().Where(transaction =>
+            transaction.Type == TransactionType.Expense && transaction.TransactionDate >= start);
+        if (exclusiveEnd.HasValue) query = query.Where(transaction => transaction.TransactionDate < exclusiveEnd.Value);
+        else query = query.Where(transaction => transaction.TransactionDate <= DateTime.MaxValue);
+        return await query.GroupBy(transaction => transaction.WalletId)
+            .Select(group => new { WalletId = group.Key, Total = group.Sum(transaction => transaction.AmountInCents) })
+            .ToDictionaryAsync(group => group.WalletId, group => group.Total, cancellationToken);
+    }
+
     public async Task<long> GetTransactionTotalAsync(
         TransactionType type,
         DateTime startDate,
@@ -158,6 +171,14 @@ public sealed class TransactionRepository(ApplicationDbContext dbContext) : ITra
             var category = filter.Category.Trim();
             query = query.Where(transaction =>
                 EF.Functions.Collate(transaction.Category, "NOCASE") == category);
+        }
+
+        if (!string.IsNullOrWhiteSpace(filter.Keyword))
+        {
+            var keyword = filter.Keyword.Trim();
+            query = query.Where(transaction =>
+                EF.Functions.Like(transaction.Category, $"%{keyword}%") ||
+                (transaction.Description != null && EF.Functions.Like(transaction.Description, $"%{keyword}%")));
         }
 
         if (filter.StartDate.HasValue)
