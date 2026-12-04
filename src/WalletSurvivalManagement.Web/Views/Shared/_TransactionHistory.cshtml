@@ -37,7 +37,11 @@
 
 <section class="panel record-history-panel" aria-label="@Model.RecordTypeName history">
     <div class="history-summary"><span>@Model.TotalCount record@(Model.TotalCount == 1 ? "" : "s")</span>@if (Model.PageCount > 0) { <span>Page @Model.PageNumber of @Model.PageCount</span> }</div>
-    @if (Model.Items.Count == 0)
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="empty-state data-unavailable" role="alert"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span><h2>History unavailable</h2><p>@Model.ErrorMessage</p></div>
+    }
+    else if (Model.Items.Count == 0)
     {
         <div class="empty-state">
             <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content($"~/images/lucide-icons.svg#{icon}")"></use></svg></span>

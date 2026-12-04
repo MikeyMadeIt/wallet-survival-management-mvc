@@ -28,6 +28,7 @@ public sealed record TransactionHistoryPageViewModel(
     IReadOnlyList<Wallet> Wallets,
     int PageNumber, int PageSize, int TotalCount)
 {
+    public string? ErrorMessage { get; init; }
     public int PageCount => TotalCount == 0 ? 0 : (TotalCount + PageSize - 1) / PageSize;
 }
 
@@ -50,6 +51,8 @@ public sealed record FinancialReportViewModel(
     SurvivalEstimate? SurvivalEstimate,
     string? ErrorMessage)
 {
+    public bool HasData => ErrorMessage is null;
+
     public static FinancialReportViewModel Empty(DateTime start, DateTime end, string? error = null) =>
         new(start, end, 0, 0, 0, [], [], [], [], null, error);
 }

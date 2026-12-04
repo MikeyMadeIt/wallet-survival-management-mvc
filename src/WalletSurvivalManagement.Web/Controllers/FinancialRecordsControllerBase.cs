@@ -35,7 +35,8 @@ public abstract class FinancialRecordsControllerBase(
 
         if (!ModelState.IsValid)
         {
-            return View("Index", EmptyHistory(normalizedCategory, startDate, endDate, page));
+            return View("Index", EmptyHistory(normalizedCategory, startDate, endDate, page,
+                "The selected history filters are invalid."));
         }
 
         var filter = new TransactionFilter
@@ -52,14 +53,16 @@ public abstract class FinancialRecordsControllerBase(
         if (!result.IsSuccess || result.Data is null)
         {
             AddErrors(result.ValidationErrors, result.Message);
-            return View("Index", EmptyHistory(normalizedCategory, startDate, endDate, page));
+            return View("Index", EmptyHistory(normalizedCategory, startDate, endDate, page,
+                "History could not be loaded. Review the filters or try again shortly."));
         }
 
         var walletResult = await wallets.GetAllAsync(cancellationToken);
         if (!walletResult.IsSuccess || walletResult.Data is null)
         {
             ModelState.AddModelError(string.Empty, walletResult.Message);
-            return View("Index", EmptyHistory(normalizedCategory, startDate, endDate, page));
+            return View("Index", EmptyHistory(normalizedCategory, startDate, endDate, page,
+                "Wallet information could not be loaded. Try again shortly."));
         }
 
         var walletNames = walletResult.Data.ToDictionary(wallet => wallet.WalletId, wallet => wallet.Name);
@@ -159,8 +162,10 @@ public abstract class FinancialRecordsControllerBase(
         var result = await wallets.GetAllAsync(cancellationToken);
         if (!result.IsSuccess || result.Data is null)
         {
-            ModelState.AddModelError(string.Empty, result.Message);
-            return new(input, Array.Empty<FinancialRecordWalletOption>(), RecordTypeName, ControllerName);
+            return new FinancialRecordFormViewModel(input, Array.Empty<FinancialRecordWalletOption>(), RecordTypeName, ControllerName)
+            {
+                ErrorMessage = "Wallets could not be loaded. Try again shortly."
+            };
         }
 
         return new(input, result.Data.Select(wallet => new FinancialRecordWalletOption(
@@ -168,9 +173,12 @@ public abstract class FinancialRecordsControllerBase(
     }
 
     private TransactionHistoryViewModel EmptyHistory(
-        string? category, DateTime? startDate, DateTime? endDate, int page) =>
-        new(Array.Empty<TransactionHistoryRowViewModel>(), RecordTypeName, ControllerName,
-            category, startDate?.Date, endDate?.Date, page, PageSize, 0);
+        string? category, DateTime? startDate, DateTime? endDate, int page, string errorMessage) =>
+        new TransactionHistoryViewModel(Array.Empty<TransactionHistoryRowViewModel>(), RecordTypeName, ControllerName,
+            category, startDate?.Date, endDate?.Date, page, PageSize, 0)
+        {
+            ErrorMessage = errorMessage
+        };
 
     private void AddErrors(IReadOnlyList<string> errors, string message, string field = "")
     {

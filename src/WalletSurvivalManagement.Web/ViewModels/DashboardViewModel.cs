@@ -5,6 +5,7 @@ namespace WalletSurvivalManagement.Web.ViewModels;
 
 public sealed class DashboardViewModel
 {
+    public bool IsAvailable { get; init; }
     public DateTime PeriodStart { get; init; }
     public DateTime PeriodEnd { get; init; }
     public long TotalBalanceInCents { get; init; }
@@ -24,6 +25,7 @@ public sealed class DashboardViewModel
 
     public static DashboardViewModel FromSnapshot(DashboardSnapshot snapshot) => new()
     {
+        IsAvailable = true,
         PeriodStart = snapshot.PeriodStart,
         PeriodEnd = snapshot.PeriodEnd,
         TotalBalanceInCents = snapshot.TotalBalanceInCents,

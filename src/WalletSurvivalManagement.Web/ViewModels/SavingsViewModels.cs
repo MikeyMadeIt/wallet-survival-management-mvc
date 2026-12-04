@@ -15,7 +15,10 @@ public sealed record SavingsGoalListItemViewModel(int SavingsGoalId, string Name
         progress.RemainingInCents, progress.ProgressPercentage, progress.SavingsGoal.TargetDate);
 }
 
-public sealed record SavingsIndexViewModel(IReadOnlyList<SavingsGoalListItemViewModel> Goals);
+public sealed record SavingsIndexViewModel(IReadOnlyList<SavingsGoalListItemViewModel> Goals)
+{
+    public string? ErrorMessage { get; init; }
+}
 public sealed record SavingsContributionRowViewModel(DateTime ContributionDate, string WalletName,
     long AmountInCents, string? Description);
 public sealed record SavingsDetailsViewModel(SavingsGoalListItemViewModel Goal, DateTime CreatedAt,

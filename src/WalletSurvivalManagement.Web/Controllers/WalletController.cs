@@ -15,8 +15,10 @@ public sealed class WalletController(IWalletService wallets, ILogger<WalletContr
         if (!result.IsSuccess || result.Data is null)
         {
             logger.LogWarning("Wallet list could not be loaded: {Message}", result.Message);
-            TempData["ErrorMessage"] = result.Message;
-            return View(new WalletIndexViewModel(Array.Empty<WalletListItemViewModel>()));
+            return View(new WalletIndexViewModel(Array.Empty<WalletListItemViewModel>())
+            {
+                ErrorMessage = "Wallets could not be loaded. Try again shortly."
+            });
         }
 
         return View(new WalletIndexViewModel(result.Data.Select(WalletViewModelMapping.ToListItem).ToArray()));

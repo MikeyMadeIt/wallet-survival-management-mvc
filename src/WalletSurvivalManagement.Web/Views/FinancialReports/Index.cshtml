@@ -7,6 +7,14 @@
 <form asp-action="Index" method="get" class="history-filter panel" aria-label="Select reporting period"><div class="form-field"><label for="startDate">From</label><input id="startDate" name="startDate" type="date" value="@from" required /></div><div class="form-field"><label for="endDate">To</label><input id="endDate" name="endDate" type="date" value="@to" required /></div><button class="button-primary" type="submit">Generate report</button></form>
 <div asp-validation-summary="All" class="validation-summary" role="alert"></div>
 @if(Model.ErrorMessage is not null){<div class="feedback feedback-error" role="alert">@Model.ErrorMessage</div>}
+@if (!Model.HasData)
+{
+    <section class="panel data-unavailable" aria-labelledby="report-unavailable-title">
+        <div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span><h2 id="report-unavailable-title">Report data unavailable</h2><p>The report could not be calculated. Correct the selected period or try again shortly.</p></div>
+    </section>
+}
+else
+{
 <section class="summary-grid" aria-label="Cash flow summary">
     <article class="summary-card"><p>Total income</p><strong class="is-income">@Money.Format(Model.TotalIncomeInCents)</strong></article><article class="summary-card"><p>Total expenses</p><strong class="is-expense">@Money.Format(Model.TotalExpensesInCents)</strong></article><article class="summary-card"><p>Net cash flow</p><strong>@Money.Format(Model.NetCashFlowInCents)</strong></article>
 </section>
@@ -27,3 +35,4 @@
 <section class="panel report-panel survival-report"><div class="panel-title-wrap"><h2>Historical survival estimate</h2></div>
 @if(Model.SurvivalEstimate is { IsAvailable: true, EstimatedSurvivalDays: not null } estimate){<p>At the historical average expense rate of <strong>@Money.Format((long)estimate.AverageDailyExpenseInCents!.Value)</strong> per day, current balances would last approximately <strong>@estimate.EstimatedSurvivalDays.Value.ToString("0.#") days</strong>.</p>}else{<p>@(Model.SurvivalEstimate?.Message ?? "A historical estimate is unavailable for this period.")</p>}
 <p class="muted-copy">This is a historical estimate based on the selected period and current wallet balances. It is not a prediction or guarantee of future financial conditions.</p></section>
+}

@@ -1,6 +1,10 @@
 @model SavingsIndexViewModel
 <section class="page-heading"><div class="page-heading-copy"><p class="eyebrow">SAVE TOWARD SOMETHING</p><h1>Your savings goals</h1><p>Track progress from contributions made using your wallets.</p></div><a class="button-primary" asp-action="Create"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#plus")"></use></svg> Create goal</a></section>
-@if (Model.Goals.Count == 0)
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <section class="panel data-unavailable" role="alert"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span><h2>Savings goals unavailable</h2><p>@Model.ErrorMessage</p></div></section>
+}
+else if (Model.Goals.Count == 0)
 {
     <section class="panel"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#piggy-bank")"></use></svg></span><h3>No savings goals yet</h3><p>Create a goal to track saved amounts and progress over time.</p><a class="button-primary" asp-action="Create">Create your first goal</a></div></section>
 }

@@ -43,6 +43,25 @@ builder.Services.AddSingleton<SurvivalCalculationAlgorithm>();
 
 var app = builder.Build();
 
+// Apply pending schema changes before requests start. MigrateAsync preserves existing
+// database contents and creates the SQLite schema when a Codespaces volume is fresh.
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var database = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var startupLogger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>()
+        .CreateLogger("DatabaseStartup");
+    try
+    {
+        await database.Database.MigrateAsync();
+    }
+    catch (Exception exception)
+    {
+        startupLogger.LogCritical(exception,
+            "Database migrations could not be applied. The application will not accept requests.");
+        throw;
+    }
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

@@ -5,7 +5,10 @@ namespace WalletSurvivalManagement.Web.ViewModels;
 
 public sealed record WalletListItemViewModel(int WalletId, string Name, long BalanceInCents, DateTime CreatedAt);
 
-public sealed record WalletIndexViewModel(IReadOnlyList<WalletListItemViewModel> Wallets);
+public sealed record WalletIndexViewModel(IReadOnlyList<WalletListItemViewModel> Wallets)
+{
+    public string? ErrorMessage { get; init; }
+}
 
 public sealed record WalletDetailsViewModel(int WalletId, string Name, long BalanceInCents, DateTime CreatedAt);
 

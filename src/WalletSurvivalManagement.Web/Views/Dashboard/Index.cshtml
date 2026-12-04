@@ -34,6 +34,19 @@
     </div>
 }
 
+@if (!Model.IsAvailable)
+{
+    <section class="panel data-unavailable" aria-labelledby="dashboard-unavailable-title">
+        <div class="empty-state">
+            <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span>
+            <h2 id="dashboard-unavailable-title">Dashboard data unavailable</h2>
+            <p>Financial information could not be loaded. Try again shortly. Your stored records have not been changed.</p>
+            <a class="button-secondary" asp-controller="Dashboard" asp-action="Index">Retry</a>
+        </div>
+    </section>
+}
+else
+{
 <section class="summary-grid" id="financial-overview" aria-label="Financial overview">
     <article class="summary-card balance-card">
         <div class="summary-top"><span class="summary-label">Total balance</span><span class="summary-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet")"></use></svg></span></div>
@@ -206,3 +219,4 @@
         </section>
     </div>
 </div>
+}

@@ -17,7 +17,10 @@ public sealed record BudgetListItemViewModel(int BudgetId, string Name, string C
         summary.Budget.EndDate);
 }
 
-public sealed record BudgetIndexViewModel(IReadOnlyList<BudgetListItemViewModel> Budgets);
+public sealed record BudgetIndexViewModel(IReadOnlyList<BudgetListItemViewModel> Budgets)
+{
+    public string? ErrorMessage { get; init; }
+}
 public sealed record BudgetDetailsViewModel(BudgetListItemViewModel Budget, DateTime CreatedAt);
 public sealed record DeleteBudgetViewModel(int BudgetId, string Name, string Category);
 

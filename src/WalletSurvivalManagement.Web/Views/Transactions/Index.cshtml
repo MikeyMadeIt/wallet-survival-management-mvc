@@ -16,7 +16,11 @@
     <button class="button-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#search")"></use></svg> Apply filters</button><a class="button-secondary" asp-action="Index">Clear</a>
 </form>
 <section class="panel record-history-panel" aria-label="Transactions"><div class="history-summary"><span>@Model.TotalCount record@(Model.TotalCount == 1 ? "" : "s")</span>@if(Model.PageCount > 0){<span>Page @Model.PageNumber of @Model.PageCount</span>}</div>
-@if(Model.Items.Count == 0){<div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#receipt-text")"></use></svg></span><h2>No transactions found</h2><p>Recorded income and expenses will appear here. Change the filters if you expected a record.</p></div>}
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="panel data-unavailable" role="alert"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span><h2>History unavailable</h2><p>@Model.ErrorMessage</p></div></div>
+}
+else if(Model.Items.Count == 0){<div class="panel"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#receipt-text")"></use></svg></span><h2>No transactions found</h2><p>Recorded income and expenses will appear here. Change the filters if you expected a record.</p></div></div>}
 else
 {
 <div class="history-table-wrap"><table class="history-table"><thead><tr><th>Date</th><th>Type</th><th>Category or source</th><th>Description</th><th>Wallet</th><th class="amount-column">Amount</th><th><span class="visually-hidden">Details</span></th></tr></thead><tbody>

@@ -16,8 +16,10 @@ public sealed class SavingsController(ISavingsService savings, IWalletService wa
         if (!result.IsSuccess || result.Data is null)
         {
             logger.LogWarning("Savings goals could not be loaded: {Message}", result.Message);
-            TempData["ErrorMessage"] = result.Message;
-            return View(new SavingsIndexViewModel(Array.Empty<SavingsGoalListItemViewModel>()));
+            return View(new SavingsIndexViewModel(Array.Empty<SavingsGoalListItemViewModel>())
+            {
+                ErrorMessage = "Savings goals could not be loaded. Try again shortly."
+            });
         }
         return View(new SavingsIndexViewModel(result.Data.Select(SavingsGoalListItemViewModel.FromProgress).ToArray()));
     }

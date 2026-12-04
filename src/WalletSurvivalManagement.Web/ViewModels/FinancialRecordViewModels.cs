@@ -31,7 +31,10 @@ public sealed record FinancialRecordFormViewModel(
     FinancialRecordInputModel Input,
     IReadOnlyList<FinancialRecordWalletOption> Wallets,
     string RecordTypeName,
-    string ControllerName);
+    string ControllerName)
+{
+    public string? ErrorMessage { get; init; }
+}
 
 public sealed record TransactionHistoryRowViewModel(
     int TransactionId,
@@ -56,6 +59,7 @@ public sealed record TransactionHistoryViewModel(
     public int PageCount => TotalCount == 0 ? 0 : (TotalCount + PageSize - 1) / PageSize;
     public bool HasPreviousPage => PageNumber > 1;
     public bool HasNextPage => PageNumber < PageCount;
+    public string? ErrorMessage { get; init; }
 }
 
 public sealed record TransactionDetailsViewModel(

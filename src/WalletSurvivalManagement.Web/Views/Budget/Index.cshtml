@@ -1,6 +1,10 @@
 @model BudgetIndexViewModel
 <section class="page-heading"><div class="page-heading-copy"><p class="eyebrow">PLAN</p><h1>Your budgets</h1><p>Track category spending against limits for a chosen date range.</p></div><a class="button-primary" asp-action="Create"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#plus")"></use></svg> Create budget</a></section>
-@if (Model.Budgets.Count == 0)
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <section class="panel data-unavailable" role="alert"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span><h2>Budgets unavailable</h2><p>@Model.ErrorMessage</p></div></section>
+}
+else if (Model.Budgets.Count == 0)
 {
     <section class="panel"><div class="empty-state"><span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#chart-no-axes-column-increasing")"></use></svg></span><h3>No budgets yet</h3><p>Create a budget to compare expenses in a category with a spending limit.</p><a class="button-primary" asp-action="Create">Create your first budget</a></div></section>
 }

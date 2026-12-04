@@ -7,7 +7,7 @@ namespace WalletSurvivalManagement.Web.Services.Implementations;
 
 public sealed class WalletService(IWalletRepository wallets, ILogger<WalletService> logger) : IWalletService
 {
-    public Task<ServiceResult<Wallet>> CreateAsync(string name, CancellationToken cancellationToken = default) => RunAsync(async () =>
+    public Task<ServiceResult<Wallet>> CreateAsync(string name, CancellationToken cancellationToken = default) => RunAsync(nameof(CreateAsync), async () =>
     {
         var normalized = Normalize(name);
         if (normalized.Length == 0) return ServiceResult<Wallet>.Failure("Wallet name is required.", "Name is required.");
@@ -20,17 +20,17 @@ public sealed class WalletService(IWalletRepository wallets, ILogger<WalletServi
         return ServiceResult<Wallet>.Success(wallet, "Wallet created.");
     }, cancellationToken);
 
-    public Task<ServiceResult<IReadOnlyList<Wallet>>> GetAllAsync(CancellationToken cancellationToken = default) => RunAsync(async () =>
+    public Task<ServiceResult<IReadOnlyList<Wallet>>> GetAllAsync(CancellationToken cancellationToken = default) => RunAsync(nameof(GetAllAsync), async () =>
         ServiceResult<IReadOnlyList<Wallet>>.Success(await wallets.GetAllAsync(cancellationToken)), cancellationToken);
 
-    public Task<ServiceResult<Wallet>> GetByIdAsync(int walletId, CancellationToken cancellationToken = default) => RunAsync(async () =>
+    public Task<ServiceResult<Wallet>> GetByIdAsync(int walletId, CancellationToken cancellationToken = default) => RunAsync(nameof(GetByIdAsync), async () =>
     {
         if (walletId <= 0) return ServiceResult<Wallet>.Failure("Wallet ID must be positive.");
         var wallet = await wallets.GetByIdAsync(walletId, cancellationToken);
         return wallet is null ? ServiceResult<Wallet>.Failure("Wallet was not found.") : ServiceResult<Wallet>.Success(wallet);
     }, cancellationToken);
 
-    public Task<ServiceResult<Wallet>> UpdateNameAsync(int walletId, string name, CancellationToken cancellationToken = default) => RunAsync(async () =>
+    public Task<ServiceResult<Wallet>> UpdateNameAsync(int walletId, string name, CancellationToken cancellationToken = default) => RunAsync(nameof(UpdateNameAsync), async () =>
     {
         var normalized = Normalize(name);
         if (normalized.Length == 0) return ServiceResult<Wallet>.Failure("Wallet name is required.", "Name is required.");
@@ -45,7 +45,7 @@ public sealed class WalletService(IWalletRepository wallets, ILogger<WalletServi
         return ServiceResult<Wallet>.Success(wallet, "Wallet name updated.");
     }, cancellationToken);
 
-    public Task<ServiceResult<bool>> DeleteAsync(int walletId, CancellationToken cancellationToken = default) => RunAsync(async () =>
+    public Task<ServiceResult<bool>> DeleteAsync(int walletId, CancellationToken cancellationToken = default) => RunAsync(nameof(DeleteAsync), async () =>
     {
         var wallet = await wallets.GetByIdForUpdateAsync(walletId, cancellationToken);
         if (wallet is null) return ServiceResult<bool>.Failure("Wallet was not found.");
@@ -55,12 +55,21 @@ public sealed class WalletService(IWalletRepository wallets, ILogger<WalletServi
         return ServiceResult<bool>.Success(true, "Wallet deleted.");
     }, cancellationToken);
 
-    private async Task<ServiceResult<T>> RunAsync<T>(Func<Task<ServiceResult<T>>> operation, CancellationToken ct)
+    private async Task<ServiceResult<T>> RunAsync<T>(string operationName,
+        Func<Task<ServiceResult<T>>> operation, CancellationToken ct)
     {
         try { ct.ThrowIfCancellationRequested(); return await operation(); }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
-        catch (DbUpdateException ex) { logger.LogError(ex, "Wallet database operation failed."); return ServiceResult<T>.Failure("The wallet could not be saved."); }
-        catch (Exception ex) { logger.LogError(ex, "Wallet operation failed."); return ServiceResult<T>.Failure("The wallet operation could not be completed."); }
+        catch (DbUpdateException ex)
+        {
+            logger.LogError(ex, "Wallet database operation {Operation} failed.", operationName);
+            return ServiceResult<T>.Failure("The wallet could not be saved.");
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Wallet operation {Operation} failed.", operationName);
+            return ServiceResult<T>.Failure("The wallet operation could not be completed.");
+        }
     }
 
     private static string Normalize(string? name) => name?.Trim() ?? string.Empty;

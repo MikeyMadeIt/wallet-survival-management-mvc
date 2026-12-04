@@ -8,7 +8,15 @@
 </section>
 
 <section class="panel financial-form-panel">
-    @if (Model.Wallets.Count == 0)
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="empty-state data-unavailable" role="alert">
+            <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></span>
+            <h2>Wallets unavailable</h2>
+            <p>@Model.ErrorMessage</p>
+        </div>
+    }
+    else if (Model.Wallets.Count == 0)
     {
         <div class="empty-state">
             <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg></span>

@@ -41,11 +41,17 @@ public sealed class TransactionsController(
 
         var walletResult = await wallets.GetAllAsync(cancellationToken);
         if (!walletResult.IsSuccess || walletResult.Data is null)
-            return View(new TransactionHistoryPageViewModel(filterVm, [], [], 1, PageSize, 0));
+            return View(new TransactionHistoryPageViewModel(filterVm, [], [], 1, PageSize, 0)
+            {
+                ErrorMessage = "Transaction history could not be loaded. Try again shortly."
+            });
         if (walletId.HasValue && walletResult.Data.All(wallet => wallet.WalletId != walletId.Value))
             ModelState.AddModelError(nameof(walletId), "The selected wallet was not found.");
         if (!ModelState.IsValid)
-            return View(new TransactionHistoryPageViewModel(filterVm, [], walletResult.Data, Math.Max(page, 1), PageSize, 0));
+            return View(new TransactionHistoryPageViewModel(filterVm, [], walletResult.Data, Math.Max(page, 1), PageSize, 0)
+            {
+                ErrorMessage = "The selected filters are invalid. Review them and try again."
+            });
 
         var filter = new TransactionFilter
         {
@@ -56,7 +62,10 @@ public sealed class TransactionsController(
         if (!result.IsSuccess || result.Data is null)
         {
             ModelState.AddModelError(string.Empty, result.Message);
-            return View(new TransactionHistoryPageViewModel(filterVm, [], walletResult.Data, page, PageSize, 0));
+            return View(new TransactionHistoryPageViewModel(filterVm, [], walletResult.Data, page, PageSize, 0)
+            {
+                ErrorMessage = "Transaction history could not be loaded. Try again shortly."
+            });
         }
 
         IReadOnlyList<Transaction> pageItems = result.Data.Items;

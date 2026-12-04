@@ -15,8 +15,10 @@ public sealed class BudgetController(IBudgetService budgets, ILogger<BudgetContr
         if (!result.IsSuccess || result.Data is null)
         {
             logger.LogWarning("Budget list could not be loaded: {Message}", result.Message);
-            TempData["ErrorMessage"] = result.Message;
-            return View(new BudgetIndexViewModel(Array.Empty<BudgetListItemViewModel>()));
+            return View(new BudgetIndexViewModel(Array.Empty<BudgetListItemViewModel>())
+            {
+                ErrorMessage = "Budgets could not be loaded. Try again shortly."
+            });
         }
         return View(new BudgetIndexViewModel(result.Data.Select(BudgetListItemViewModel.FromSummary).ToArray()));
     }
