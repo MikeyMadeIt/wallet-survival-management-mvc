@@ -66,7 +66,7 @@
         <section class="panel" id="wallets" aria-labelledby="wallets-heading">
             <header class="panel-header">
                 <div class="panel-title-wrap"><span class="panel-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg></span><div><h2 id="wallets-heading">Your wallets</h2><p>Available balances across your wallets</p></div></div>
-                <a class="panel-action" href="#wallets" aria-label="Go to wallet overview">Wallets <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                <a class="panel-action" asp-controller="Wallet" asp-action="Index" aria-label="Manage wallets">Wallets <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
             </header>
             <div class="panel-rule"></div>
             @if (Model.Wallets.Count == 0)
@@ -75,7 +75,7 @@
                     <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet")"></use></svg></span>
                     <h3>No wallets yet</h3>
                     <p>Your wallets and available balances will appear here when you add your first wallet.</p>
-                    <a class="empty-link" asp-controller="Dashboard" asp-action="Index" asp-fragment="wallets">Wallet overview <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
+                    <a class="empty-link" asp-controller="Wallet" asp-action="Create">Create a wallet <svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#arrow-right")"></use></svg></a>
                 </div>
             }
             else
@@ -85,7 +85,7 @@
                     {
                         <div class="wallet-row">
                             <span class="wallet-avatar" aria-hidden="true">@wallet.Name.Trim().Substring(0, 1).ToUpperInvariant()</span>
-                            <div class="wallet-description"><div class="wallet-name">@wallet.Name</div><div class="wallet-hint">Available balance</div></div>
+                            <div class="wallet-description"><a class="wallet-name" asp-controller="Wallet" asp-action="Details" asp-route-id="@wallet.WalletId">@wallet.Name</a><div class="wallet-hint">Available balance</div></div>
                             <strong class="wallet-balance">@Money.Format(wallet.BalanceInCents)</strong>
                         </div>
                     }

@@ -1,0 +1,17 @@
+@model CreateWalletInputModel
+<section class="page-heading">
+    <div class="page-heading-copy"><p class="eyebrow">NEW WALLET</p><h1>Create a wallet</h1><p>Add a name for the wallet you want to track.</p></div>
+</section>
+<section class="panel wallet-form-panel">
+    <form asp-action="Create" method="post" class="wallet-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="form-validation" role="alert"></div>
+        <div class="form-field">
+            <label asp-for="Name">Wallet name</label>
+            <input asp-for="Name" autocomplete="off" maxlength="100" aria-describedby="Name-hint" autofocus />
+            <span id="Name-hint" class="field-hint">Use a name that helps you recognize this wallet.</span>
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+        <div class="form-actions"><button class="button-primary" type="submit">Create wallet</button><a class="button-secondary" asp-action="Index">Cancel</a></div>
+    </form>
+</section>

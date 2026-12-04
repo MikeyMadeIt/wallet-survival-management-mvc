@@ -1,0 +1,42 @@
+@model WalletIndexViewModel
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <p class="eyebrow">MANAGE</p>
+        <h1>Your wallets</h1>
+        <p>Review available balances and manage the wallets you track.</p>
+    </div>
+    <a class="button-primary" asp-action="Create"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#plus")"></use></svg> Add wallet</a>
+</section>
+
+@if (Model.Wallets.Count == 0)
+{
+    <section class="panel wallet-empty-panel" aria-labelledby="wallet-empty-heading">
+        <div class="empty-state">
+            <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#wallet-cards")"></use></svg></span>
+            <h2 id="wallet-empty-heading">No wallets yet</h2>
+            <p>Create a wallet to keep its available balance organized in one place.</p>
+            <a class="button-primary" asp-action="Create">Create your first wallet</a>
+        </div>
+    </section>
+}
+else
+{
+    <section class="wallet-card-grid" aria-label="Wallet list">
+        @foreach (var wallet in Model.Wallets)
+        {
+            <article class="panel wallet-card">
+                <div class="wallet-card-top">
+                    <span class="wallet-avatar" aria-hidden="true">@wallet.Name.Substring(0, 1).ToUpperInvariant()</span>
+                    <span class="wallet-created">Added @wallet.CreatedAt.ToLocalTime().ToString("MMM d, yyyy", CultureInfo.CurrentCulture)</span>
+                </div>
+                <h2>@wallet.Name</h2>
+                <p class="wallet-hint">Available balance</p>
+                <strong class="wallet-card-balance">@Money.Format(wallet.BalanceInCents)</strong>
+                <div class="wallet-card-actions">
+                    <a class="button-secondary" asp-action="Details" asp-route-id="@wallet.WalletId">View details</a>
+                    <a class="button-text" asp-action="Edit" asp-route-id="@wallet.WalletId">Edit name</a>
+                </div>
+            </article>
+        }
+    </section>
+}

@@ -41,11 +41,17 @@ if (menuButton && sidebar && sidebarScrim) {
 
 function updateActiveNavigation() {
     const fragment = window.location.hash.slice(1);
+    const path = window.location.pathname.replace(/\/$/, "").toLowerCase();
     const links = document.querySelectorAll("[data-nav-link]");
     let activeLink = null;
 
     for (const link of links) {
-        if (link.dataset.fragment === fragment || (!fragment && link.dataset.fragment === "")) {
+        const route = `/${link.dataset.navController}/${link.dataset.navAction}`.toLowerCase();
+        const routeMatch = path === route || path === route.replace(/\/index$/, "") ||
+            (route === "/dashboard/index" && (path === "" || path === "/"));
+        if ((link.dataset.navController === "Wallet" && routeMatch) ||
+            (link.dataset.navController === "Dashboard" && routeMatch &&
+             (link.dataset.fragment === fragment || (!fragment && link.dataset.fragment === "")))) {
             activeLink = link;
         }
     }

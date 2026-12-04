@@ -1,0 +1,18 @@
+@model EditWalletInputModel
+<section class="page-heading">
+    <div class="page-heading-copy"><p class="eyebrow">WALLET SETTINGS</p><h1>Edit wallet name</h1><p>Update the name used to identify this wallet.</p></div>
+</section>
+<section class="panel wallet-form-panel">
+    <form asp-action="Edit" method="post" class="wallet-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="form-validation" role="alert"></div>
+        <input asp-for="WalletId" type="hidden" />
+        <div class="form-field">
+            <label asp-for="Name">Wallet name</label>
+            <input asp-for="Name" autocomplete="off" maxlength="100" autofocus />
+            <span asp-validation-for="Name" class="field-error"></span>
+        </div>
+        <p class="form-note">The available balance is managed by recorded financial activity and cannot be changed here.</p>
+        <div class="form-actions"><button class="button-primary" type="submit">Save name</button><a class="button-secondary" asp-action="Details" asp-route-id="@Model.WalletId">Cancel</a></div>
+    </form>
+</section>

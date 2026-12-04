@@ -11,6 +11,8 @@
         (Label: "Reports", Icon: "chart-pie", Fragment: "reports", Group: "Insights")
     };
     var currentGroup = "";
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
 }
 <div class="sidebar-inner">
     <a class="brand" asp-controller="Dashboard" asp-action="Index" aria-label="Wallet Survival Management dashboard">
@@ -26,10 +28,12 @@
                 currentGroup = item.Group;
                 <div class="navigation-group-label">@item.Group</div>
             }
-            <a class="navigation-link @(item.Label == "Dashboard" ? "is-active" : "")"
-               asp-controller="Dashboard" asp-action="Index" asp-fragment="@item.Fragment"
+            <a class="navigation-link @(item.Label == "Dashboard" && currentController == "Dashboard" ? "is-active" : "")"
+               asp-controller="@(item.Label == "Wallets" ? "Wallet" : "Dashboard")" asp-action="Index" asp-fragment="@(item.Label == "Wallets" ? null : item.Fragment)"
                data-nav-link data-fragment="@item.Fragment"
-               aria-current="@(item.Label == "Dashboard" ? "page" : null)">
+               data-nav-controller="@(item.Label == "Wallets" ? "Wallet" : "Dashboard")"
+               data-nav-action="Index"
+               aria-current="@(item.Label == "Dashboard" && currentController == "Dashboard" ? "page" : null)">
                 <svg class="icon" aria-hidden="true"><use href="@Url.Content($"~/images/lucide-icons.svg#{item.Icon}")"></use></svg>
                 <span>@item.Label</span>
                 @if (item.Label == "Dashboard") { <span class="nav-indicator" aria-hidden="true"></span> }

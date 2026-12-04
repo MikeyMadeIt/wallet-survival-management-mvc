@@ -1,0 +1,14 @@
+@model DeleteWalletViewModel
+<section class="page-heading">
+    <div class="page-heading-copy"><p class="eyebrow">DELETE WALLET</p><h1>Confirm deletion</h1><p>Review this wallet before asking to delete it.</p></div>
+</section>
+<section class="panel wallet-form-panel wallet-delete-panel">
+    <div class="delete-icon"><svg class="icon" aria-hidden="true"><use href="@Url.Content("~/images/lucide-icons.svg#circle-alert")"></use></svg></div>
+    <h2>Delete “@Model.Name”?</h2>
+    <p>This wallet currently has an available balance of <strong>@Money.Format(Model.BalanceInCents)</strong>. Wallets with transaction or savings contribution history cannot be deleted. The server will check this restriction when you confirm.</p>
+    <form asp-action="Delete" asp-route-id="@Model.WalletId" method="post" class="form-actions">
+        @Html.AntiForgeryToken()
+        <button class="button-danger" type="submit">Confirm delete</button>
+        <a class="button-secondary" asp-action="Details" asp-route-id="@Model.WalletId">Cancel</a>
+    </form>
+</section>

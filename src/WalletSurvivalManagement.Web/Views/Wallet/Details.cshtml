@@ -1,0 +1,24 @@
+@model WalletDetailsViewModel
+<section class="page-heading">
+    <div class="page-heading-copy">
+        <p class="eyebrow">WALLET DETAILS</p>
+        <h1>@Model.Name</h1>
+        <p>Current available balance and wallet information.</p>
+    </div>
+    <div class="wallet-heading-actions">
+        <a class="button-secondary" asp-action="Index">All wallets</a>
+        <a class="button-primary" asp-action="Edit" asp-route-id="@Model.WalletId">Edit name</a>
+    </div>
+</section>
+<section class="wallet-detail-card panel" aria-label="Wallet information">
+    <span class="summary-label">Available balance</span>
+    <strong class="wallet-detail-balance">@Money.Format(Model.BalanceInCents)</strong>
+    <dl class="wallet-facts">
+        <div><dt>Wallet name</dt><dd>@Model.Name</dd></div>
+        <div><dt>Created</dt><dd><time datetime="@Model.CreatedAt.ToString("O", CultureInfo.InvariantCulture)">@Model.CreatedAt.ToLocalTime().ToString("MMMM d, yyyy", CultureInfo.CurrentCulture)</time></dd></div>
+    </dl>
+    <div class="wallet-detail-footer">
+        <span>Balances change through recorded financial activity.</span>
+        <a class="button-danger-outline" asp-action="Delete" asp-route-id="@Model.WalletId">Delete wallet</a>
+    </div>
+</section>
